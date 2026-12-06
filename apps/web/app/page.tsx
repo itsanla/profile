@@ -30,13 +30,8 @@ export default async function HomePage() {
 
       <main>
         {/* HERO */}
-        <section className="mx-auto max-w-[1184px] px-5 pb-10 pt-12 text-center sm:pt-20">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-black/10 py-1 pl-1 pr-3.5 text-sm text-navy">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/pfp.webp" alt="" width={28} height={28} className="size-7 rounded-full object-cover" />
-            {PROFILE.now}
-          </div>
-          <h1 className="mx-auto mt-6 max-w-5xl text-[44px] font-semibold leading-[1.05] tracking-[-0.045em] sm:text-[72px] lg:text-[84px]">
+        <section className="mx-auto max-w-[1184px] px-5 pb-10 pt-10 text-center sm:pt-14">
+          <h1 className="mx-auto max-w-5xl text-[44px] font-semibold leading-[1.05] tracking-[-0.045em] sm:text-[72px] lg:text-[84px]">
             I build web apps and automate business <span className="sorot">workflows</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-7 text-navy sm:text-xl sm:leading-8">
