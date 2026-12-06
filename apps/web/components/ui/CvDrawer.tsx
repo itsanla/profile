@@ -18,19 +18,42 @@ export default function CvDrawer({ className, children }: { className: string; c
   const pemicu = useRef<HTMLButtonElement>(null);
   const tekanDiLatar = useRef(false);
 
+  // PDF baru dipasang setelah panel berhenti bergerak: penampil PDF yang dimuat di tengah animasi membuatnya tersendat
+  const [pdfSiap, setPdfSiap] = useState(false);
+
   if (buka && fase !== "buka") setFase("buka");
   if (!buka && fase === "buka") setFase("keluar");
+  if (fase === "tutup" && pdfSiap) setPdfSiap(false);
 
   useLayoutEffect(() => {
     const d = ref.current;
     if (!d) return;
     const html = document.documentElement;
     if (fase === "buka") {
-      if (!d.open) d.showModal();
+      // Penyebab panel melompat: showModal() memfokuskan tombol pertama di panel yang masih di luar tepi kanan,
+      // lalu browser menggulir <dialog> supaya tombol itu terlihat. Fokus diarahkan ke <dialog> sendiri (tidak ikut
+      // bergeser), dan selama terbuka <dialog> maupun halaman tidak boleh bergulir.
+      d.setAttribute("autofocus", "");
+      d.tabIndex = -1;
+      const gulirAwal = { x: window.scrollX, y: window.scrollY };
       const batang = window.innerWidth - html.clientWidth;
+      if (!d.open) d.showModal();
+      d.focus({ preventScroll: true });
       html.style.overflow = "hidden";
       if (batang > 0) html.style.paddingRight = `${batang}px`;
-      return;
+      const jaga = () => {
+        if (d.scrollLeft || d.scrollTop) d.scrollTo(0, 0);
+        if (window.scrollX !== gulirAwal.x || window.scrollY !== gulirAwal.y) window.scrollTo(gulirAwal.x, gulirAwal.y);
+      };
+      jaga();
+      d.addEventListener("scroll", jaga);
+      window.addEventListener("scroll", jaga);
+      const t = window.setTimeout(() => setPdfSiap(true), reduced() ? 0 : 440);
+      return () => {
+        window.clearTimeout(t);
+        d.removeEventListener("scroll", jaga);
+        window.removeEventListener("scroll", jaga);
+      };
     }
     if (fase === "keluar") {
       const selesai = () => setFase((f) => (f === "keluar" ? "tutup" : f));
@@ -76,7 +99,7 @@ export default function CvDrawer({ className, children }: { className: string; c
         onClick={(e) => {
           if (e.target === e.currentTarget && tekanDiLatar.current) tutup();
         }}
-        className="drawer fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-navy outline-none backdrop:bg-navy/40 backdrop:backdrop-blur-[2px] sm:p-2"
+        className="drawer fixed inset-0 m-0 text-left h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-navy outline-none backdrop:bg-navy/40 backdrop:backdrop-blur-[2px] sm:p-2"
       >
         {tampil && (
           <div className="drawer-geser pointer-events-none ml-auto flex h-full w-full items-start sm:w-fit sm:max-w-full">
@@ -120,9 +143,9 @@ export default function CvDrawer({ className, children }: { className: string; c
                 </div>
               </header>
 
-              <div className="min-h-0 flex-1 bg-krem">
-                {fase === "buka" || fase === "keluar" ? (
-                  <object data={`${pdf}#view=FitH`} type="application/pdf" aria-label="CV of Anla Harpanda" className="size-full">
+              <div className="min-h-0 flex-1 bg-krem" aria-busy={!pdfSiap}>
+                {pdfSiap ? (
+                  <object data={`${pdf}#navpanes=0&view=FitH`} type="application/pdf" aria-label="CV of Anla Harpanda" className="size-full">
                     {/* perangkat tanpa penampil PDF bawaan (kebanyakan HP Android) */}
                     <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
                       <p className="max-w-xs text-[15px] text-abu">This device cannot preview PDF files inline. Open or download the CV instead.</p>
