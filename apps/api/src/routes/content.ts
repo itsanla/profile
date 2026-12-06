@@ -73,6 +73,16 @@ export const SECTIONS: Record<string, Cek> = {
     cv: str,
     status: str,
   }),
+  // URL gambar situs; string kosong = gambar disembunyikan (langit kembali ke gradien)
+  images: objek({
+    photo: str,
+    sky: str,
+    experience: str,
+    publications: str,
+    contact: str,
+    projectsPage: str,
+    blogPage: str,
+  }),
 };
 
 const content = new Hono<{ Bindings: Bindings }>();

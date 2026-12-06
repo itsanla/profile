@@ -23,7 +23,7 @@ export default async function HomePage() {
   const featured = all.filter((p) => p.featured);
   const work = (featured.length ? featured : all).slice(0, 4);
   const content = await getContent();
-  const { highlights, about, experience, publications, recognition, contact } = content;
+  const { highlights, about, experience, publications, recognition, contact, images } = content;
 
   return (
     <div className="min-h-screen bg-white text-tinta">
@@ -56,8 +56,10 @@ export default async function HomePage() {
               <p className="text-sm text-navy">{about.eyebrow}</p>
               <h2 className={`mt-1 ${H2}`}>{about.heading}</h2>
               <div className="mt-8 flex items-center gap-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/pfp.webp" alt={`Portrait of ${about.name}`} width={72} height={72} className="size-[72px] rounded-2xl object-cover ring-1 ring-black/10" />
+                {images.photo && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={images.photo} alt={`Portrait of ${about.name}`} width={72} height={72} className="size-[72px] rounded-2xl object-cover ring-1 ring-black/10" />
+                )}
                 <div className="text-[15px] leading-6">
                   <div className="font-bold">{about.name}</div>
                   <div className="text-abu">{about.role}</div>
@@ -118,9 +120,11 @@ export default async function HomePage() {
               <p className="mt-4 max-w-md text-lg leading-7 text-abu">
                 {experience.intro}
               </p>
-              <div className="mt-8 hidden rounded-2xl bg-white p-6 lg:block">
-                <Ilustrasi nama="pengalaman" blend={false} className="mx-auto h-48 w-auto" />
-              </div>
+              {images.experience && (
+                <div className="mt-8 hidden rounded-2xl bg-white p-6 lg:block">
+                  <Ilustrasi src={images.experience} blend={false} className="mx-auto h-48 w-auto" />
+                </div>
+              )}
             </div>
             <ol className="relative grid gap-4 before:absolute before:bottom-6 before:left-[15px] before:top-6 before:w-px before:bg-black/15 sm:before:left-[19px]">
               {experience.items.map((e) => (
@@ -170,7 +174,7 @@ export default async function HomePage() {
                 {publications.intro}
               </p>
             </div>
-            <Ilustrasi nama="publikasi" className="hidden h-40 w-auto md:block" />
+            <Ilustrasi src={images.publications} className="hidden h-40 w-auto md:block" />
           </div>
           <ul className="kartu mt-10 divide-y divide-black/10">
             {publications.items.map((p) => (
@@ -223,7 +227,7 @@ export default async function HomePage() {
         {/* AJAKAN */}
         <section className="px-5 pb-20">
           <div className="mx-auto flex max-w-[1184px] flex-col items-center rounded-2xl bg-krem px-6 py-14 text-center">
-            <Ilustrasi nama="kontak" alt="" className="h-40 w-auto" />
+            <Ilustrasi src={images.contact} alt="" className="h-40 w-auto" />
             <h2 className="mt-4 text-[32px] font-bold leading-tight tracking-[-0.03em] sm:text-5xl">
               {contact.heading} <span className="sorot">{contact.highlight}</span>
             </h2>

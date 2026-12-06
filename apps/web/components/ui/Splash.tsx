@@ -14,7 +14,10 @@ const SLOW_MS = 350;
 const KEY = "ld:";
 const TTL_MS = 30 * 60 * 1000;
 
-export const SPLASH_BOOT = `(function(){var d=document.documentElement;window.__ldT=performance.now();try{var p=location.pathname.replace(/\\/$/,"")||"/",k="${KEY}"+p,n=Date.now(),v=+localStorage.getItem(k);if(!v||n-v>${TTL_MS}){localStorage.setItem(k,n);d.classList.add("ld-first")}else d.classList.add("ld-wait")}catch(e){d.classList.add("ld-wait")}})()`;
+export const SPLASH_BOOT = `(function(){var d=document.documentElement;window.__ldT=performance.now();if(/^\\/(admin|login)(\\/|$)/.test(location.pathname))return;try{var p=location.pathname.replace(/\\/$/,"")||"/",k="${KEY}"+p,n=Date.now(),v=+localStorage.getItem(k);if(!v||n-v>${TTL_MS}){localStorage.setItem(k,n);d.classList.add("ld-first")}else d.classList.add("ld-wait")}catch(e){d.classList.add("ld-wait")}})()`;
+
+// Panel admin (dan /login yang mengalihkan ke sana) tidak memakai animasi logo.
+const ADMIN = /^\/(admin|login)(\/|$)/;
 
 function norm(path: string) {
   return path.replace(/\/$/, "") || "/";
@@ -85,6 +88,7 @@ export default function Splash() {
       if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || norm(url.pathname) === norm(location.pathname)) return;
+      if (ADMIN.test(url.pathname)) return;
       if (!seen(url.pathname)) {
         show(true);
       } else {
@@ -105,6 +109,10 @@ export default function Splash() {
     }
     window.clearTimeout(state.current.slowTimer);
     const el = ref.current;
+    if (ADMIN.test(pathname)) {
+      if (el?.classList.contains("is-on")) hide();
+      return;
+    }
     const isOn = el?.classList.contains("is-on");
     const wasSeen = seen(pathname);
     // catat hanya saat animasi tampil, supaya kunjungan ulang tidak memperpanjang jeda 30 menit

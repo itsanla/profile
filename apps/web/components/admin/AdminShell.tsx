@@ -90,8 +90,8 @@ export default function AdminShell({
           <span style={{ fontSize: 13, color: "var(--muted)" }}>
             {user.username}
           </span>
-          <Link href="/" className="admin-link">
-            View site ↗
+          <Link href="/" className="admin-btn secondary" style={{ padding: "6px 14px" }}>
+            ← Back to site
           </Link>
           <button
             type="button"

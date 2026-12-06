@@ -5,6 +5,7 @@ export type Field =
   | { key: string; label: string; type: "text" | "textarea" | "url"; help?: string; placeholder?: string }
   | { key: string; label: string; type: "bool"; help?: string }
   | { key: string; label: string; type: "lines"; help?: string }
+  | { key: string; label: string; type: "image"; help?: string }
   | { key: string; label: string; type: "group"; fields: Field[] }
   | { key: string; label: string; type: "list"; item: string; title: string; fields: Field[] };
 
@@ -160,6 +161,20 @@ export const SECTION_SCHEMAS: SectionSchema[] = [
       { key: "linkedin", label: "LinkedIn URL", type: "url" },
       { key: "github", label: "GitHub URL", type: "url" },
       { key: "cv", label: "CV (PDF) URL", type: "text", help: "A path on this site such as /CVPersonal.pdf, or a full URL." },
+    ],
+  },
+  {
+    key: "images",
+    label: "Images",
+    description: "Every picture on the site. Upload a new file or paste a link; Remove hides the picture.",
+    fields: [
+      { key: "photo", label: "Profile photo (About)", type: "image", help: "Square works best." },
+      { key: "sky", label: "Hero background", type: "image", help: "Removing it falls back to the sunset gradient." },
+      { key: "experience", label: "Experience illustration", type: "image" },
+      { key: "publications", label: "Publications illustration", type: "image" },
+      { key: "contact", label: "Contact illustration", type: "image" },
+      { key: "projectsPage", label: "Projects page illustration", type: "image" },
+      { key: "blogPage", label: "Blog page illustration", type: "image" },
     ],
   },
 ];

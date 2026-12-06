@@ -10,13 +10,14 @@ export default function PageHeader({
   label: string;
   title: React.ReactNode;
   sub?: string;
+  /** URL ilustrasi */
   ilus?: string;
 }) {
   return (
     <header className="flex items-center gap-6 border-b border-black/10 pb-8">
       {ilus && (
         <div className="hidden shrink-0 rounded-2xl bg-krem p-3 sm:block">
-          <Ilustrasi nama={ilus} className="h-28 w-auto" />
+          <Ilustrasi src={ilus} className="h-28 w-auto" />
         </div>
       )}
       <div className="min-w-0">

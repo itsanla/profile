@@ -31,13 +31,13 @@ export const metadata: Metadata = {
 
 export default async function ProjectsPage() {
   const projects = await getAllProjects();
-  const { contact } = await getContent();
+  const { contact, images } = await getContent();
 
   return (
     <div className="min-h-screen bg-white text-tinta">
       <SiteNav active="work" contact={contact} />
       <main className="mx-auto max-w-[1184px] px-5 pb-20 pt-10 sm:pt-14">
-        <PageHeader label="Work" title={<>Every project, a problem <span className="sorot">solved</span></>} sub={`${projects.length} case studies across full-stack, backend, DevOps, and AI.`} ilus="karya" />
+        <PageHeader label="Work" title={<>Every project, a problem <span className="sorot">solved</span></>} sub={`${projects.length} case studies across full-stack, backend, DevOps, and AI.`} ilus={images.projectsPage} />
         <ProjectList projects={projects} />
       </main>
       <Footer />

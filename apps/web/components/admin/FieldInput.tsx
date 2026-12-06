@@ -1,6 +1,7 @@
 "use client";
 import { useId } from "react";
 import { kosong, type Field } from "@/lib/admin-schema";
+import ImageInput from "./ImageInput";
 
 type Obj = Record<string, unknown>;
 
@@ -56,6 +57,19 @@ export function FieldInput({ field, value, onChange }: { field: Field; value: un
   }
 
   const help = "help" in field ? field.help : undefined;
+
+  if (field.type === "image") {
+    return (
+      <div className="admin-row">
+        <label className="admin-label" htmlFor={id}>
+          {field.label}
+        </label>
+        <ImageInput id={id} value={(value as string) ?? ""} onChange={onChange} />
+        {help && <div className="admin-help">{help}</div>}
+      </div>
+    );
+  }
+
   return (
     <div className="admin-row">
       <label className="admin-label" htmlFor={id}>

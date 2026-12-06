@@ -51,6 +51,17 @@ export interface Content {
     cv: string;
     status: string;
   };
+  images: SiteImages;
+}
+
+export interface SiteImages {
+  photo: string;
+  sky: string;
+  experience: string;
+  publications: string;
+  contact: string;
+  projectsPage: string;
+  blogPage: string;
 }
 
 export type Contact = Content["contact"];
@@ -265,5 +276,14 @@ export const DEFAULT_CONTENT: Content = {
     "github": "https://github.com/itsanla",
     "cv": "/CVPersonal.pdf",
     "status": "Open to opportunities"
+  },
+  "images": {
+    "photo": "/pfp.webp",
+    "sky": "https://assets.anla.harpanda.com/site/langit.54b34629.webp",
+    "experience": "https://assets.anla.harpanda.com/site/pengalaman.0813fde8.webp",
+    "publications": "https://assets.anla.harpanda.com/site/publikasi.8bcd2e20.webp",
+    "contact": "https://assets.anla.harpanda.com/site/kontak.f19e3e09.webp",
+    "projectsPage": "https://assets.anla.harpanda.com/site/karya.1b111569.webp",
+    "blogPage": "https://assets.anla.harpanda.com/site/publikasi.8bcd2e20.webp"
   }
 };

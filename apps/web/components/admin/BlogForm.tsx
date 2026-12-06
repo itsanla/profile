@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Field from "./Field";
+import ImageInput from "./ImageInput";
 import { api } from "@/lib/api-client";
 import type { BlogPost } from "@/lib/types";
 
@@ -152,15 +153,11 @@ export default function BlogForm({ initial, mode }: Props) {
             }}
           />
         </Field>
-        <Field label="Thumbnail URL" htmlFor="thumbnail">
-          <input
-            id="thumbnail"
-            className="admin-input"
-            value={form.thumbnail}
-            onChange={(e) => set("thumbnail", e.target.value)}
-          />
-        </Field>
       </div>
+
+      <Field label="Thumbnail" htmlFor="thumbnail">
+        <ImageInput id="thumbnail" value={form.thumbnail} onChange={(v) => set("thumbnail", v)} />
+      </Field>
 
       <Field
         label="Content"

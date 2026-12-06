@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { api } from "@/lib/api-client";
 
@@ -26,7 +27,10 @@ export default function LoginForm({ onMasuk }: { onMasuk: (username: string) => 
   };
 
   return (
-    <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24, background: "var(--mist)" }}>
+    <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", alignContent: "center", gap: 16, padding: 24, background: "var(--mist)" }}>
+      <Link href="/" className="admin-btn secondary" style={{ padding: "6px 14px", justifySelf: "start", width: "fit-content" }}>
+        ← Back to site
+      </Link>
       <form onSubmit={kirim} className="gw" style={{ width: "100%", maxWidth: 400, padding: 32 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/icon-192.png" alt="" width={40} height={40} style={{ borderRadius: 10 }} />

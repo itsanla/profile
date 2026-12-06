@@ -1,6 +1,5 @@
 import Icon from "./Icon";
 import CvDrawer from "./CvDrawer";
-import { aset } from "@/lib/aset";
 import type { Content } from "@/lib/content";
 import { PIL } from "@/lib/ui";
 import type { Project } from "@/lib/types";
@@ -35,8 +34,8 @@ function Jendela({ p, className, delay }: { p: Project; className: string; delay
 }
 
 export default function Hero({ projects, content }: { projects: Project[]; content: Content }) {
-  const { hero, contact, about } = content;
-  const langit = aset("langit");
+  const { hero, contact, about, images } = content;
+  const langit = images.sky;
   const tumpuk = projects.filter((p) => p.image).slice(0, 3);
   // yang paling menonjol (proyek pertama) di depan, jadi digambar terakhir
   const urut = [tumpuk[1], tumpuk[2], tumpuk[0]].filter(Boolean) as Project[];

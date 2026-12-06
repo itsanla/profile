@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Field from "./Field";
+import ImageInput from "./ImageInput";
 import { api } from "@/lib/api-client";
 import type { Project } from "@/lib/types";
 
@@ -266,13 +267,8 @@ export default function ProjectForm({ initial, mode }: Props) {
         </Field>
       </div>
 
-      <Field label="Image" htmlFor="image" help="Path under /public, e.g. /sita-bi.webp">
-        <input
-          id="image"
-          className="admin-input"
-          value={form.image}
-          onChange={(e) => set("image", e.target.value)}
-        />
+      <Field label="Image" htmlFor="image" help="Upload a screenshot, or use a path under /public such as /sita-bi.webp.">
+        <ImageInput id="image" value={form.image} onChange={(v) => set("image", v)} />
       </Field>
 
       <div
