@@ -24,15 +24,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) return { title: "Article not found" };
-  const url = `https://anla.my.id/blog/${slug}`;
+  const url = `https://anla.harpanda.com/blog/${slug}`;
   const images = post.thumbnail
     ? [{ url: post.thumbnail, width: 1200, height: 630, alt: post.title }]
-    : [{ url: "https://anla.my.id/profile.webp", width: 1200, height: 630, alt: post.title }];
+    : [{ url: "https://anla.harpanda.com/profile.webp", width: 1200, height: 630, alt: post.title }];
   return {
     title: post.title,
     description: post.description,
     keywords: post.tags,
-    authors: [{ name: "Anla Harpanda", url: "https://anla.my.id" }],
+    authors: [{ name: "Anla Harpanda", url: "https://anla.harpanda.com" }],
     alternates: { canonical: url },
     openGraph: {
       type: "article",

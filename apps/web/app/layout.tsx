@@ -22,7 +22,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://anla.my.id"),
+  metadataBase: new URL("https://anla.harpanda.com"),
   title: {
     template: "%s | Anla Harpanda",
     default: "Anla Harpanda — Full Stack Developer & UI/UX Designer",
@@ -46,12 +46,12 @@ export const metadata: Metadata = {
     "Docker",
     "Kubernetes",
   ],
-  authors: [{ name: "Anla Harpanda", url: "https://anla.my.id" }],
+  authors: [{ name: "Anla Harpanda", url: "https://anla.harpanda.com" }],
   creator: "Anla Harpanda",
-  alternates: { canonical: "https://anla.my.id" },
+  alternates: { canonical: "https://anla.harpanda.com" },
   openGraph: {
     type: "website",
-    url: "https://anla.my.id",
+    url: "https://anla.harpanda.com",
     siteName: "Anla Harpanda",
     locale: "id_ID",
     title: "Anla Harpanda — Full Stack Developer & UI/UX Designer",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
       "Building scalable web applications and user-centered experiences — from infrastructure to interface.",
     images: [
       {
-        url: "https://anla.my.id/profile.webp",
+        url: "https://anla.harpanda.com/profile.webp",
         width: 1200,
         height: 630,
         alt: "Anla Harpanda — Full Stack Developer & UI/UX Designer",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     title: "Anla Harpanda — Full Stack Developer & UI/UX Designer",
     description:
       "Building scalable web applications and user-centered experiences — from infrastructure to interface.",
-    images: ["https://anla.my.id/profile.webp"],
+    images: ["https://anla.harpanda.com/profile.webp"],
     creator: "@itsanla",
   },
   robots: {

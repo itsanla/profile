@@ -3,7 +3,7 @@ import { getAllPosts, getAllProjects } from "@/lib/data";
 
 export const dynamic = "force-static";
 
-const BASE = "https://anla.my.id";
+const BASE = "https://anla.harpanda.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, projects] = await Promise.all([getAllPosts(), getAllProjects()]);

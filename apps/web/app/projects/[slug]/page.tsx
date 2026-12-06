@@ -23,15 +23,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) return { title: "Project not found" };
-  const url = `https://anla.my.id/projects/${slug}`;
+  const url = `https://anla.harpanda.com/projects/${slug}`;
   const imageUrl = project.image?.startsWith("http")
     ? project.image
-    : `https://anla.my.id${project.image}`;
+    : `https://anla.harpanda.com${project.image}`;
   return {
     title: project.title,
     description: project.problem,
     keywords: project.stack,
-    authors: [{ name: "Anla Harpanda", url: "https://anla.my.id" }],
+    authors: [{ name: "Anla Harpanda", url: "https://anla.harpanda.com" }],
     alternates: { canonical: url },
     openGraph: {
       type: "website",

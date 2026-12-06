@@ -442,7 +442,7 @@ export default async function HomePage() {
               Usually respond within 24 hours.
             </p>
             <div className="ct-links">
-              <a className="cl primary" href="mailto:anlaharpanda@gmail.com">
+              <a className="cl primary" href="mailto:anla@harpanda.com">
                 ✉️ Send an Email
               </a>
               <a

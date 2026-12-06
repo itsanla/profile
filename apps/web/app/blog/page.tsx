@@ -11,20 +11,20 @@ import { getAllPosts } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Blog",
   description: "Thoughts on AI, web development, and the tech industry.",
-  alternates: { canonical: "https://anla.my.id/blog" },
+  alternates: { canonical: "https://anla.harpanda.com/blog" },
   openGraph: {
     type: "website",
-    url: "https://anla.my.id/blog",
+    url: "https://anla.harpanda.com/blog",
     title: "Blog | Anla Harpanda",
     description: "Thoughts on AI, web development, and the tech industry.",
     siteName: "Anla Harpanda",
-    images: [{ url: "https://anla.my.id/profile.webp", width: 1200, height: 630, alt: "Anla Harpanda Blog" }],
+    images: [{ url: "https://anla.harpanda.com/profile.webp", width: 1200, height: 630, alt: "Anla Harpanda Blog" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Blog | Anla Harpanda",
     description: "Thoughts on AI, web development, and the tech industry.",
-    images: ["https://anla.my.id/profile.webp"],
+    images: ["https://anla.harpanda.com/profile.webp"],
     creator: "@itsanla",
   },
 };

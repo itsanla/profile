@@ -1,6 +1,6 @@
 # profile-v2
 
-Personal portfolio site for [anla.my.id](https://anla.my.id).
+Personal portfolio site for [anla.harpanda.com](https://anla.harpanda.com).
 
 Next.js 16 (SSG via `output: "export"`), Tailwind v4, deployed on Cloudflare Pages. The admin UI reads/writes JSON data files in this repo via Cloudflare Pages Functions, so there is no database.
 

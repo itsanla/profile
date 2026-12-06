@@ -220,7 +220,7 @@ export default function ProjectList({ projects }: Props) {
             I&apos;m open to full-time roles, freelance work & collaborations.
           </p>
           <div className="cta-btns">
-            <a className="cta-btn primary" href="mailto:anlaharpanda@gmail.com">
+            <a className="cta-btn primary" href="mailto:anla@harpanda.com">
               ✉️ Let&apos;s Talk
             </a>
             <a

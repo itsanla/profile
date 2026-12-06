@@ -11,6 +11,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin/", "/login"],
       },
     ],
-    sitemap: "https://anla.my.id/sitemap.xml",
+    sitemap: "https://anla.harpanda.com/sitemap.xml",
   };
 }
