@@ -4,6 +4,7 @@ import Footer from "@/components/ui/Footer";
 import Icon from "@/components/ui/Icon";
 import Ilustrasi from "@/components/ui/Ilustrasi";
 import ProjectCard from "@/components/ui/ProjectCard";
+import CvDrawer from "@/components/ui/CvDrawer";
 import { getAllProjects } from "@/lib/data";
 import { btn } from "@/lib/ui";
 import { PROFILE, SKILLS, EXPERIENCE, PUBLICATIONS, RECOGNITION, HIGHLIGHTS } from "@/lib/profile";
@@ -42,9 +43,9 @@ export default async function HomePage() {
             {PROFILE.lead}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="#work" className={btn("primary", "!text-base")}>
-              See my work <Icon name="arrow" size={16} />
-            </a>
+            <CvDrawer className={btn("primary", "!text-base")}>
+              See my CV <Icon name="arrow" size={16} />
+            </CvDrawer>
             <a href={PROFILE.cv} target="_blank" rel="noopener noreferrer" className={btn("soft", "!text-base")}>
               <Icon name="file" size={16} /> Download CV
             </a>
