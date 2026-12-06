@@ -1,0 +1,11 @@
+{
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	"name": "redirect-anla-my-id",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-06",
+	"workers_dev": false,
+	"routes": [
+		{ "pattern": "anla.my.id", "custom_domain": true },
+		{ "pattern": "www.anla.my.id", "custom_domain": true }
+	]
+}

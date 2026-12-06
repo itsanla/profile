@@ -86,8 +86,11 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/itsanla-logo.webp", type: "image/webp" }],
-    apple: [{ url: "/itsanla-logo.webp", sizes: "180x180", type: "image/webp" }],
+    icon: [
+      { url: "/icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
   },
 };
 

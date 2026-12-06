@@ -26,7 +26,7 @@
 	//
 	// SESSION_SECRET = <random 32+ char string>
 	// FRONTEND_URL   = https://anla.harpanda.com
-	// R2_PUBLIC_URL  = https://assets.anla.my.id
+	// R2_PUBLIC_URL  = https://assets.anla.harpanda.com
 	//
 	// Local dev — create apps/api/.dev.vars:
 	//   SESSION_SECRET=any-local-secret
