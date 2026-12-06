@@ -1,8 +1,10 @@
 "use client";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api-client";
+import { SECTION_SCHEMAS } from "@/lib/admin-schema";
+import LoginForm from "./LoginForm";
 
 interface MeResponse {
   user: { username: string };
@@ -13,7 +15,6 @@ export default function AdminShell({
 }: {
   children: React.ReactNode;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
   const [user, setUser] = useState<{ username: string } | null>(null);
   const [checking, setChecking] = useState(true);
@@ -24,10 +25,8 @@ export default function AdminShell({
         setUser(r.user);
         setChecking(false);
       })
-      .catch(() => {
-        router.replace("/login");
-      });
-  }, [router]);
+      .catch(() => setChecking(false));
+  }, []);
 
   const onLogout = async () => {
     try {
@@ -35,8 +34,10 @@ export default function AdminShell({
     } catch {
       // ignore
     }
-    router.replace("/login");
+    setUser(null);
   };
+
+  if (!checking && !user) return <LoginForm onMasuk={(username) => setUser({ username })} />;
 
   if (checking || !user) {
     return (
@@ -77,7 +78,9 @@ export default function AdminShell({
             className="nav-logo"
             style={{ color: "var(--text)", marginRight: 12 }}
           >
-            Anla.
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icon-192.png" alt="" width={28} height={28} style={{ borderRadius: 8 }} />
+            Admin
           </Link>
           {link("/admin", "Dashboard")}
           {link("/admin/projects", "Projects")}
@@ -100,6 +103,12 @@ export default function AdminShell({
           </button>
         </div>
       </header>
+      <nav aria-label="Site content" style={{ background: "var(--paper)", borderBottom: "1px solid var(--rule)", padding: "8px 32px", display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
+        <span style={{ fontSize: 12, color: "var(--muted)", marginRight: 6 }}>Home page</span>
+        {SECTION_SCHEMAS.map((s) => (
+          <span key={s.key}>{link(`/admin/content/${s.key}`, s.label)}</span>
+        ))}
+      </nav>
       <main className="admin-main">{children}</main>
     </div>
   );

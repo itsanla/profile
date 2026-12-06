@@ -1,4 +1,5 @@
 import type { Project, BlogPost } from "./types";
+import { DEFAULT_CONTENT, type Content } from "./content";
 import projectsFallback from "@/data/projects.json";
 import blogFallback from "@/data/blog.json";
 
@@ -10,7 +11,10 @@ async function fetchApi<T>(path: string): Promise<T | null> {
   const base = apiBase();
   if (!base) return null;
   try {
-    const res = await fetch(`${base}${path}`, { cache: "force-cache" });
+    // build statis: ambil sekali saat build; dev: selalu baru supaya perubahan lewat API langsung terlihat
+    const res = await fetch(`${base}${path}`, {
+      cache: process.env.NODE_ENV === "development" ? "no-store" : "force-cache",
+    });
     if (!res.ok) return null;
     return res.json() as Promise<T>;
   } catch {
@@ -48,4 +52,10 @@ export function formatDate(iso: string): string {
     month: "long",
     day: "numeric",
   });
+}
+
+// Konten halaman utama dari API; tiap section yang tidak ada di API memakai cadangan.
+export async function getContent(): Promise<Content> {
+  const result = await fetchApi<{ data: Partial<Content> }>("/api/content");
+  return { ...DEFAULT_CONTENT, ...(result?.data ?? {}) };
 }

@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Icon from "./Icon";
-import { PROFILE } from "@/lib/profile";
 
 // Drawer CV: pola drawer AlurSekolah (components/web/drawer.tsx) yang diringkas. <dialog> + showModal() sehingga
 // fokus terjebak di dalam dan Esc menutup; panel meluncur dari kanan 420 ms, keluar 240 ms sebelum close();
@@ -11,12 +10,23 @@ type Fase = "tutup" | "buka" | "keluar";
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function CvDrawer({ className, children }: { className: string; children: ReactNode }) {
+export default function CvDrawer({
+  className,
+  children,
+  cv,
+  name,
+}: {
+  className: string;
+  children: ReactNode;
+  cv: string;
+  name: string;
+}) {
   const [buka, setBuka] = useState(false);
   const [fase, setFase] = useState<Fase>("tutup");
   const ref = useRef<HTMLDialogElement>(null);
   const pemicu = useRef<HTMLButtonElement>(null);
   const tekanDiLatar = useRef(false);
+  const pernahBuka = useRef(false);
 
   // PDF baru dipasang setelah panel berhenti bergerak: penampil PDF yang dimuat di tengah animasi membuatnya tersendat
   const [pdfSiap, setPdfSiap] = useState(false);
@@ -33,6 +43,7 @@ export default function CvDrawer({ className, children }: { className: string; c
       // Penyebab panel melompat: showModal() memfokuskan tombol pertama di panel yang masih di luar tepi kanan,
       // lalu browser menggulir <dialog> supaya tombol itu terlihat. Fokus diarahkan ke <dialog> sendiri (tidak ikut
       // bergeser), dan selama terbuka <dialog> maupun halaman tidak boleh bergulir.
+      pernahBuka.current = true;
       d.setAttribute("autofocus", "");
       d.tabIndex = -1;
       const gulirAwal = { x: window.scrollX, y: window.scrollY };
@@ -61,10 +72,13 @@ export default function CvDrawer({ className, children }: { className: string; c
       const t = window.setTimeout(selesai, 260);
       return () => window.clearTimeout(t);
     }
+    // fase "tutup" juga terjadi saat komponen pertama dipasang: jangan rebut fokus (dan gulir) halaman
+    if (!pernahBuka.current) return;
+    pernahBuka.current = false;
     if (d.open) d.close();
     html.style.overflow = "";
     html.style.paddingRight = "";
-    pemicu.current?.focus();
+    pemicu.current?.focus({ preventScroll: true });
   }, [fase]);
 
   useEffect(
@@ -76,7 +90,7 @@ export default function CvDrawer({ className, children }: { className: string; c
   );
 
   const tutup = () => setBuka(false);
-  const pdf = PROFILE.cv;
+  const pdf = cv;
   const tampil = fase !== "tutup";
   const tombolKepala = "grid size-9 shrink-0 place-items-center rounded-lg text-navy transition-colors hover:bg-krem";
 
@@ -128,13 +142,13 @@ export default function CvDrawer({ className, children }: { className: string; c
                   <h2 id="cv-judul" className="text-[17px] font-bold leading-snug text-tinta">
                     Curriculum vitae
                   </h2>
-                  <p className="mt-0.5 text-sm text-abu">{PROFILE.name} · PDF</p>
+                  <p className="mt-0.5 text-sm text-abu">{name} · PDF</p>
                 </div>
                 <div className="-mr-2 -mt-1 flex shrink-0 items-center gap-0.5">
                   <a href={pdf} target="_blank" rel="noopener noreferrer" aria-label="Open in new tab" title="Open in new tab" className={tombolKepala}>
                     <Icon name="external" size={17} />
                   </a>
-                  <a href={pdf} download="CV-Anla-Harpanda.pdf" aria-label="Download PDF" title="Download PDF" className={tombolKepala}>
+                  <a href={pdf} download={`CV-${name.replace(/\s+/g, "-")}.pdf`} aria-label="Download PDF" title="Download PDF" className={tombolKepala}>
                     <Icon name="download" size={17} />
                   </a>
                   <button type="button" aria-label="Close" onClick={tutup} className={`${tombolKepala} sm:hidden`}>
@@ -145,7 +159,7 @@ export default function CvDrawer({ className, children }: { className: string; c
 
               <div className="min-h-0 flex-1 bg-krem" aria-busy={!pdfSiap}>
                 {pdfSiap ? (
-                  <object data={`${pdf}#navpanes=0&view=FitH`} type="application/pdf" aria-label="CV of Anla Harpanda" className="size-full">
+                  <object data={`${pdf}#navpanes=0&view=FitH`} type="application/pdf" aria-label={`CV of ${name}`} className="size-full">
                     {/* perangkat tanpa penampil PDF bawaan (kebanyakan HP Android) */}
                     <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
                       <p className="max-w-xs text-[15px] text-abu">This device cannot preview PDF files inline. Open or download the CV instead.</p>
@@ -153,7 +167,7 @@ export default function CvDrawer({ className, children }: { className: string; c
                         <a href={pdf} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-merek px-4 text-[15px] font-medium text-white hover:bg-merek-tua">
                           <Icon name="external" size={16} /> Open CV
                         </a>
-                        <a href={pdf} download="CV-Anla-Harpanda.pdf" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-black/10 bg-white px-4 text-[15px] font-medium hover:bg-krem">
+                        <a href={pdf} download={`CV-${name.replace(/\s+/g, "-")}.pdf`} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-black/10 bg-white px-4 text-[15px] font-medium hover:bg-krem">
                           <Icon name="download" size={16} /> Download
                         </a>
                       </div>

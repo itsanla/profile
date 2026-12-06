@@ -6,6 +6,7 @@ import projectRoutes from "./routes/projects";
 import blogRoutes from "./routes/blog";
 import uploadRoutes from "./routes/upload";
 import seedRoutes from "./routes/seed";
+import contentRoutes from "./routes/content";
 
 const app = new Hono<{ Bindings: Bindings }>();
 
@@ -27,6 +28,7 @@ app.route("/api/projects", projectRoutes);
 app.route("/api/blog", blogRoutes);
 app.route("/api/upload", uploadRoutes);
 app.route("/api/seed", seedRoutes);
+app.route("/api/content", contentRoutes);
 
 app.get("/", (c) => c.json({ service: "anla-api", status: "ok" }));
 

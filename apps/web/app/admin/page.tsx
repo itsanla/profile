@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api-client";
 import type { BlogPost, Project } from "@/lib/types";
+import { SECTION_SCHEMAS } from "@/lib/admin-schema";
 
 export default function AdminDashboard() {
   const [projects, setProjects] = useState<Project[] | null>(null);
@@ -30,6 +31,23 @@ export default function AdminDashboard() {
           {error}
         </div>
       )}
+
+      <div className="admin-card" style={{ marginBottom: 20 }}>
+        <h2 className="font-serif-display" style={{ fontSize: 22, letterSpacing: -0.5, marginBottom: 4 }}>
+          Home page
+        </h2>
+        <p style={{ fontSize: 14, color: "var(--muted)", marginBottom: 16 }}>
+          Edit each section of the home page. Work uses Projects below.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 10 }}>
+          {SECTION_SCHEMAS.map((s) => (
+            <Link key={s.key} href={`/admin/content/${s.key}`} className="admin-card" style={{ padding: 16, textDecoration: "none", color: "inherit" }}>
+              <div style={{ fontWeight: 600, fontSize: 15 }}>{s.label}</div>
+              <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 2 }}>{s.description}</div>
+            </Link>
+          ))}
+        </div>
+      </div>
 
       <div
         style={{
@@ -103,8 +121,8 @@ export default function AdminDashboard() {
         </h2>
         <p style={{ fontSize: 14, color: "var(--muted)", lineHeight: 1.7 }}>
           Changes are saved to the Cloudflare D1 database via the backend API.
-          Images are stored in Cloudflare R2. Trigger a Cloudflare Pages
-          rebuild to update the public site with newly added content.
+          Images are stored in Cloudflare R2. Every save rebuilds the public
+          site automatically; changes appear in about a minute.
         </p>
       </div>
     </>

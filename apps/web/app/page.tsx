@@ -4,10 +4,9 @@ import Footer from "@/components/ui/Footer";
 import Icon from "@/components/ui/Icon";
 import Ilustrasi from "@/components/ui/Ilustrasi";
 import ProjectCard from "@/components/ui/ProjectCard";
-import CvDrawer from "@/components/ui/CvDrawer";
-import { getAllProjects } from "@/lib/data";
+import Hero from "@/components/ui/Hero";
+import { getAllProjects, getContent } from "@/lib/data";
 import { btn } from "@/lib/ui";
-import { PROFILE, SKILLS, EXPERIENCE, PUBLICATIONS, RECOGNITION, HIGHLIGHTS } from "@/lib/profile";
 
 // Ubin penghargaan berwarna solid ala deretan ubin Notion; warna hanya pembeda, teks lolos kontras.
 const TILE = [
@@ -17,76 +16,59 @@ const TILE = [
   "bg-kuning text-navy",
 ];
 
-const H2 = "text-[36px] font-bold leading-[1.05] tracking-[-0.035em] sm:text-[54px]";
+const H2 = "text-[36px] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[54px]";
 
 export default async function HomePage() {
   const all = await getAllProjects();
   const featured = all.filter((p) => p.featured);
   const work = (featured.length ? featured : all).slice(0, 4);
+  const content = await getContent();
+  const { highlights, about, experience, publications, recognition, contact } = content;
 
   return (
     <div className="min-h-screen bg-white text-tinta">
-      <SiteNav />
+      <SiteNav overlay contact={contact} />
 
       <main>
-        {/* HERO */}
-        <section className="mx-auto max-w-[1184px] px-5 pb-10 pt-10 text-center sm:pt-14">
-          <h1 className="mx-auto max-w-5xl text-[44px] font-semibold leading-[1.05] tracking-[-0.045em] sm:text-[72px] lg:text-[84px]">
-            I build web apps and automate business <span className="sorot">workflows</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-7 text-navy sm:text-xl sm:leading-8">
-            {PROFILE.lead}
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <CvDrawer className={btn("primary", "!text-base")}>
-              See my CV <Icon name="arrow" size={16} />
-            </CvDrawer>
-            <a href={PROFILE.cv} target="_blank" rel="noopener noreferrer" className={btn("soft", "!text-base")}>
-              <Icon name="file" size={16} /> Download CV
-            </a>
-            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className={btn("ghost", "!w-11 !px-0")} aria-label="GitHub">
-              <Icon name="github" size={18} />
-            </a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className={btn("ghost", "!w-11 !px-0")} aria-label="LinkedIn">
-              <Icon name="linkedin" size={18} />
-            </a>
-          </div>
-          <div className="mt-14 rounded-2xl bg-krem px-4 pb-6 pt-8 sm:px-10 sm:pt-10">
-            <Ilustrasi
-              nama="hero"
-              alt="A developer with a laptop and a workflow diagram floating above"
-              className="mx-auto h-56 w-auto sm:h-80"
-            />
-            <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 text-[15px] font-semibold text-abu sm:flex sm:flex-wrap sm:justify-center sm:gap-x-10">
-              {HIGHLIGHTS.map((h) => (
-                <li key={h.label}>
-                  <span className="text-tinta">{h.value}</span> {h.label}
-                </li>
-              ))}
-            </ul>
-          </div>
+        <Hero projects={work} content={content} />
+
+        {/* ANGKA SOROTAN */}
+        <section className="border-b border-black/10">
+          <ul className="mx-auto grid max-w-[1184px] grid-cols-2 px-5 sm:grid-cols-4">
+            {highlights.map((h, i) => (
+              <li
+                key={h.label}
+                className={`border-black/10 py-6 text-center sm:py-8 ${i % 2 ? "border-l border-black/10" : ""} ${i === 2 ? "sm:border-l" : ""} ${i < 2 ? "border-b border-black/10 sm:border-b-0" : ""}`}
+              >
+                <div className="font-[family-name:var(--font-display)] text-[30px] font-extrabold leading-none tracking-tight sm:text-[38px]">
+                  {h.value}
+                </div>
+                <div className="mt-1.5 text-[15px] text-abu">{h.label}</div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* TENTANG */}
-        <section id="about" className="mx-auto max-w-[1184px] scroll-mt-20 px-5 py-16 sm:py-20">
+        <section id="about" className="mx-auto max-w-[1184px] scroll-mt-24 px-5 py-16 sm:py-20">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <div>
-              <p className="text-sm text-navy">About</p>
-              <h2 className={`mt-1 ${H2}`}>Engineer first, designer by habit.</h2>
+              <p className="text-sm text-navy">{about.eyebrow}</p>
+              <h2 className={`mt-1 ${H2}`}>{about.heading}</h2>
               <div className="mt-8 flex items-center gap-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/pfp.webp" alt="Portrait of Anla Harpanda" width={72} height={72} className="size-[72px] rounded-2xl object-cover ring-1 ring-black/10" />
+                <img src="/pfp.webp" alt={`Portrait of ${about.name}`} width={72} height={72} className="size-[72px] rounded-2xl object-cover ring-1 ring-black/10" />
                 <div className="text-[15px] leading-6">
-                  <div className="font-bold">{PROFILE.name}</div>
-                  <div className="text-abu">{PROFILE.role}</div>
-                  <div className="text-abu">{PROFILE.location}</div>
+                  <div className="font-bold">{about.name}</div>
+                  <div className="text-abu">{about.role}</div>
+                  <div className="text-abu">{about.location}</div>
                 </div>
               </div>
             </div>
             <div>
-              <p className="text-lg leading-8 text-navy">{PROFILE.summary}</p>
+              <p className="text-lg leading-8 text-navy">{about.summary}</p>
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                {SKILLS.map((s) => (
+                {about.skills.map((s) => (
                   <div key={s.group} className="kartu p-5">
                     <h3 className="text-sm font-semibold text-merek">{s.group}</h3>
                     <p className="mt-1.5 text-[15px] leading-6 text-navy">{s.items.join(", ")}</p>
@@ -98,10 +80,10 @@ export default async function HomePage() {
                   <Icon name="cap" size={18} />
                 </span>
                 <span>
-                  <span className="font-semibold">{PROFILE.education.degree}</span>
+                  <span className="font-semibold">{about.education.degree}</span>
                   <span className="text-abu">
                     {" "}
-                    · {PROFILE.education.school} · {PROFILE.education.period} · {PROFILE.education.note}
+                    · {about.education.school} · {about.education.period} · {about.education.note}
                   </span>
                 </span>
               </div>
@@ -110,7 +92,7 @@ export default async function HomePage() {
         </section>
 
         {/* KARYA */}
-        <section id="work" className="mx-auto max-w-[1184px] scroll-mt-20 px-5 pb-20">
+        <section id="work" className="mx-auto max-w-[1184px] scroll-mt-24 px-5 pb-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-sm text-navy">Work</p>
@@ -128,20 +110,20 @@ export default async function HomePage() {
         </section>
 
         {/* PENGALAMAN */}
-        <section id="experience" className="scroll-mt-16 bg-krem px-5 py-20">
+        <section id="experience" className="scroll-mt-24 bg-krem px-5 py-20">
           <div className="mx-auto grid max-w-[1184px] gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
             <div className="lg:sticky lg:top-24 lg:self-start">
               <p className="text-sm text-navy">Experience</p>
-              <h2 className={`mt-1 ${H2}`}>Where I have worked.</h2>
+              <h2 className={`mt-1 ${H2}`}>{experience.heading}</h2>
               <p className="mt-4 max-w-md text-lg leading-7 text-abu">
-                From freelance illustration to government platforms and enterprise workflow automation.
+                {experience.intro}
               </p>
               <div className="mt-8 hidden rounded-2xl bg-white p-6 lg:block">
                 <Ilustrasi nama="pengalaman" blend={false} className="mx-auto h-48 w-auto" />
               </div>
             </div>
             <ol className="relative grid gap-4 before:absolute before:bottom-6 before:left-[15px] before:top-6 before:w-px before:bg-black/15 sm:before:left-[19px]">
-              {EXPERIENCE.map((e) => (
+              {experience.items.map((e) => (
                 <li key={e.org + e.start} className="relative grid grid-cols-[32px_1fr] gap-3 sm:grid-cols-[40px_1fr] sm:gap-4">
                   <span
                     aria-hidden="true"
@@ -179,19 +161,19 @@ export default async function HomePage() {
         </section>
 
         {/* PUBLIKASI */}
-        <section id="publications" className="mx-auto max-w-[1184px] scroll-mt-20 px-5 py-20">
+        <section id="publications" className="mx-auto max-w-[1184px] scroll-mt-24 px-5 py-20">
           <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
             <div>
               <p className="text-sm text-navy">Research</p>
-              <h2 className={`mt-1 ${H2}`}>Publications.</h2>
+              <h2 className={`mt-1 ${H2}`}>{publications.heading}</h2>
               <p className="mt-4 max-w-2xl text-lg leading-7 text-abu">
-                Peer-reviewed papers on cloud architecture, machine learning, and LLMs in business systems.
+                {publications.intro}
               </p>
             </div>
             <Ilustrasi nama="publikasi" className="hidden h-40 w-auto md:block" />
           </div>
           <ul className="kartu mt-10 divide-y divide-black/10">
-            {PUBLICATIONS.map((p) => (
+            {publications.items.map((p) => (
               <li key={p.url}>
                 <a
                   href={p.url}
@@ -206,7 +188,7 @@ export default async function HomePage() {
                       {p.authors.map((a, i) => (
                         <span key={a}>
                           {i > 0 && ", "}
-                          {a === PROFILE.name ? <span className="font-semibold text-tinta">{a}</span> : a}
+                          {a === about.name ? <span className="font-semibold text-tinta">{a}</span> : a}
                         </span>
                       ))}
                     </span>
@@ -225,9 +207,9 @@ export default async function HomePage() {
 
         {/* PENGHARGAAN */}
         <section className="mx-auto max-w-[1184px] px-5 pb-20">
-          <h2 className={H2}>Awards & certifications.</h2>
+          <h2 className={H2}>{recognition.heading}</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {RECOGNITION.map((r, i) => (
+            {recognition.items.map((r, i) => (
               <article key={r.title} className={`flex min-h-44 flex-col justify-end rounded-2xl p-6 ${TILE[i % TILE.length]}`}>
                 <p className="text-sm font-medium opacity-90">
                   {r.by} · {r.year}
@@ -243,16 +225,16 @@ export default async function HomePage() {
           <div className="mx-auto flex max-w-[1184px] flex-col items-center rounded-2xl bg-krem px-6 py-14 text-center">
             <Ilustrasi nama="kontak" alt="" className="h-40 w-auto" />
             <h2 className="mt-4 text-[32px] font-bold leading-tight tracking-[-0.03em] sm:text-5xl">
-              Let&apos;s build something <span className="sorot">useful</span>
+              {contact.heading} <span className="sorot">{contact.highlight}</span>
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-lg text-abu">
-              Open to full-time roles, freelance projects, and research collaborations.
+              {contact.text}
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <a href={`mailto:${PROFILE.email}`} className={btn("primary", "!text-base")}>
-                <Icon name="mail" size={16} /> {PROFILE.email}
+              <a href={`mailto:${contact.email}`} className={btn("primary", "!text-base")}>
+                <Icon name="mail" size={16} /> {contact.email}
               </a>
-              <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className={btn("ghost", "!text-base")}>
+              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className={btn("ghost", "!text-base")}>
                 <Icon name="linkedin" size={16} /> LinkedIn
               </a>
             </div>

@@ -10,3 +10,7 @@ const VARIANT = {
 export function btn(variant: keyof typeof VARIANT = "primary", extra = "") {
   return `${BASE} ${VARIANT[variant]} ${extra}`.trim();
 }
+
+// Pil putih timbul untuk navbar dan tombol ikon di hero.
+export const PIL =
+  "rounded-full border border-black/10 bg-white shadow-[inset_0_-2px_0_rgb(0_0_0/0.06),0_8px_20px_-8px_rgb(60_30_10/0.25)]";

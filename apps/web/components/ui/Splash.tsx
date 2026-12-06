@@ -4,15 +4,17 @@ import { usePathname } from "next/navigation";
 import { SPLASH_SVG } from "./splash-logo";
 
 // Aturan tampil:
-// - halaman yang baru pertama kali dibuka dalam sesi ini: satu putaran penuh (1,6 detik);
-// - halaman yang sudah pernah dibuka: tidak tampil, kecuali pemuatannya lambat (> 350 ms).
+// - halaman yang belum dibuka dalam 30 menit terakhir: satu putaran penuh (1,6 detik), lalu dicatat waktunya;
+// - halaman yang dibuka kurang dari 30 menit lalu: tidak tampil, kecuali pemuatannya lambat (> 350 ms).
+// Catatan waktu disimpan per halaman di localStorage, jadi bertahan walau tab ditutup.
 // Kelas awal (ld-first / ld-wait) dipasang oleh SPLASH_BOOT di <head> sebelum halaman tergambar.
 
 const CYCLE_MS = 1600;
 const SLOW_MS = 350;
 const KEY = "ld:";
+const TTL_MS = 30 * 60 * 1000;
 
-export const SPLASH_BOOT = `(function(){var d=document.documentElement;window.__ldT=performance.now();try{var p=location.pathname.replace(/\\/$/,"")||"/";if(!sessionStorage.getItem("${KEY}"+p)){sessionStorage.setItem("${KEY}"+p,"1");d.classList.add("ld-first")}else d.classList.add("ld-wait")}catch(e){d.classList.add("ld-wait")}})()`;
+export const SPLASH_BOOT = `(function(){var d=document.documentElement;window.__ldT=performance.now();try{var p=location.pathname.replace(/\\/$/,"")||"/",k="${KEY}"+p,n=Date.now(),v=+localStorage.getItem(k);if(!v||n-v>${TTL_MS}){localStorage.setItem(k,n);d.classList.add("ld-first")}else d.classList.add("ld-wait")}catch(e){d.classList.add("ld-wait")}})()`;
 
 function norm(path: string) {
   return path.replace(/\/$/, "") || "/";
@@ -20,7 +22,8 @@ function norm(path: string) {
 
 function seen(path: string) {
   try {
-    return sessionStorage.getItem(KEY + norm(path)) === "1";
+    const v = Number(localStorage.getItem(KEY + norm(path)));
+    return v > 0 && Date.now() - v <= TTL_MS;
   } catch {
     return true;
   }
@@ -28,7 +31,7 @@ function seen(path: string) {
 
 function markSeen(path: string) {
   try {
-    sessionStorage.setItem(KEY + norm(path), "1");
+    localStorage.setItem(KEY + norm(path), String(Date.now()));
   } catch {}
 }
 
@@ -104,7 +107,8 @@ export default function Splash() {
     const el = ref.current;
     const isOn = el?.classList.contains("is-on");
     const wasSeen = seen(pathname);
-    markSeen(pathname);
+    // catat hanya saat animasi tampil, supaya kunjungan ulang tidak memperpanjang jeda 30 menit
+    if (!wasSeen) markSeen(pathname);
     if (isOn && state.current.cycle) {
       hide(Math.max(0, CYCLE_MS - (performance.now() - state.current.shownAt)));
     } else if (isOn) {

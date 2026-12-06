@@ -37,4 +37,9 @@ export type Bindings = {
   SESSION_SECRET: string;
   FRONTEND_URL: string;
   R2_PUBLIC_URL: string;
+  /** Basic Auth untuk semua penulisan lewat API */
+  API_USER: string;
+  API_PASSWORD: string;
+  /** URL deploy hook Cloudflare Pages: dipanggil setelah konten berubah agar situs statis dibangun ulang */
+  DEPLOY_HOOK_URL?: string;
 };

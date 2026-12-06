@@ -2,15 +2,11 @@ import { Hono } from "hono";
 import { drizzle } from "drizzle-orm/d1";
 import { eq, desc } from "drizzle-orm";
 import { blogPostsTable } from "../db/schema";
-import { getSession } from "../lib/auth";
+import { wajibTulis, bangunUlang } from "../lib/guard";
 import { rowToBlog, validateBlog } from "../lib/db-mappers";
 import type { Bindings, BlogPost } from "../lib/types";
 
 const blog = new Hono<{ Bindings: Bindings }>();
-
-async function requireAuth(c: { req: { raw: Request }; env: Bindings }) {
-  return getSession(c.req.raw, c.env.SESSION_SECRET);
-}
 
 // GET /api/blog — public list (newest first)
 blog.get("/", async (c) => {
@@ -29,8 +25,8 @@ blog.get("/:slug", async (c) => {
 
 // POST /api/blog — create (protected)
 blog.post("/", async (c) => {
-  const session = await requireAuth(c);
-  if (!session) return c.json({ error: "Unauthorized" }, 401);
+  const tolak = await wajibTulis(c);
+  if (tolak) return tolak;
 
   const body = await c.req.json<Partial<BlogPost>>();
   const validated = validateBlog(body, "create");
@@ -51,13 +47,14 @@ blog.post("/", async (c) => {
     content: validated.content,
   });
 
+  bangunUlang(c);
   return c.json({ data: validated }, 201);
 });
 
 // PUT /api/blog/:slug — update (protected)
 blog.put("/:slug", async (c) => {
-  const session = await requireAuth(c);
-  if (!session) return c.json({ error: "Unauthorized" }, 401);
+  const tolak = await wajibTulis(c);
+  if (tolak) return tolak;
 
   const slug = c.req.param("slug");
   const db = drizzle(c.env.DB);
@@ -79,13 +76,14 @@ blog.put("/:slug", async (c) => {
     updatedAt: new Date().toISOString(),
   }).where(eq(blogPostsTable.slug, slug));
 
+  bangunUlang(c);
   return c.json({ data: validated });
 });
 
 // DELETE /api/blog/:slug — delete (protected)
 blog.delete("/:slug", async (c) => {
-  const session = await requireAuth(c);
-  if (!session) return c.json({ error: "Unauthorized" }, 401);
+  const tolak = await wajibTulis(c);
+  if (tolak) return tolak;
 
   const slug = c.req.param("slug");
   const db = drizzle(c.env.DB);
@@ -93,6 +91,7 @@ blog.delete("/:slug", async (c) => {
   if (!existing) return c.json({ error: "Post not found" }, 404);
 
   await db.delete(blogPostsTable).where(eq(blogPostsTable.slug, slug));
+  bangunUlang(c);
   return c.json({ ok: true });
 });
 

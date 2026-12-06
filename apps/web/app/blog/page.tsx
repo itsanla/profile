@@ -3,7 +3,7 @@ import SiteNav from "@/components/ui/SiteNav";
 import Footer from "@/components/ui/Footer";
 import PageHeader from "@/components/ui/PageHeader";
 import BlogList from "@/components/ui/BlogList";
-import { getAllPosts } from "@/lib/data";
+import { getAllPosts, getContent } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -28,10 +28,11 @@ export const metadata: Metadata = {
 
 export default async function BlogPage() {
   const posts = await getAllPosts();
+  const { contact } = await getContent();
 
   return (
     <div className="min-h-screen bg-white text-tinta">
-      <SiteNav active="blog" />
+      <SiteNav active="blog" contact={contact} />
       <main className="mx-auto max-w-[1184px] px-5 pb-20 pt-10 sm:pt-14">
         <PageHeader label="Blog" title={<>Notes from the <span className="sorot">field</span></>} sub="Short takes on AI, web development, and the tech industry." ilus="publikasi" />
         <BlogList posts={posts} />

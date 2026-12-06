@@ -5,7 +5,7 @@ import SiteNav from "@/components/ui/SiteNav";
 import Footer from "@/components/ui/Footer";
 import Icon from "@/components/ui/Icon";
 import { btn } from "@/lib/ui";
-import { getAllProjects, getProjectBySlug } from "@/lib/data";
+import { getAllProjects, getProjectBySlug, getContent } from "@/lib/data";
 
 export const dynamicParams = false;
 
@@ -58,6 +58,7 @@ export default async function ProjectDetailPage({
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
+  const { contact } = await getContent();
 
   const facts = [
     { k: "Role", v: project.role },
@@ -68,7 +69,7 @@ export default async function ProjectDetailPage({
 
   return (
     <div className="min-h-screen bg-white text-tinta">
-      <SiteNav active="work" />
+      <SiteNav active="work" contact={contact} />
       <main className="mx-auto max-w-[880px] px-5 pb-20 pt-8 sm:pt-12">
         <Link href="/projects" className="pegas inline-flex min-h-11 items-center gap-1.5 rounded-md text-[15px] font-medium text-abu hover:text-tinta">
           <Icon name="back" size={16} /> All projects

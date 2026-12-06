@@ -2,16 +2,11 @@ import { Hono } from "hono";
 import { drizzle } from "drizzle-orm/d1";
 import { eq } from "drizzle-orm";
 import { projectsTable } from "../db/schema";
-import { getSession } from "../lib/auth";
+import { wajibTulis, bangunUlang } from "../lib/guard";
 import { rowToProject, validateProject } from "../lib/db-mappers";
 import type { Bindings, Project } from "../lib/types";
 
 const projects = new Hono<{ Bindings: Bindings }>();
-
-async function requireAuth(c: { req: { raw: Request }; env: Bindings; json: (d: unknown, s: number) => Response }) {
-  const session = await getSession(c.req.raw, c.env.SESSION_SECRET);
-  return session;
-}
 
 // GET /api/projects — public list
 projects.get("/", async (c) => {
@@ -30,8 +25,8 @@ projects.get("/:slug", async (c) => {
 
 // POST /api/projects — create (protected)
 projects.post("/", async (c) => {
-  const session = await requireAuth(c as Parameters<typeof requireAuth>[0]);
-  if (!session) return c.json({ error: "Unauthorized" }, 401);
+  const tolak = await wajibTulis(c);
+  if (tolak) return tolak;
 
   const body = await c.req.json<Partial<Project>>();
   const validated = validateProject(body, "create");
@@ -65,13 +60,14 @@ projects.post("/", async (c) => {
     visualLabel: validated.visual.label,
   });
 
+  bangunUlang(c);
   return c.json({ data: validated }, 201);
 });
 
 // PUT /api/projects/:slug — update (protected)
 projects.put("/:slug", async (c) => {
-  const session = await requireAuth(c as Parameters<typeof requireAuth>[0]);
-  if (!session) return c.json({ error: "Unauthorized" }, 401);
+  const tolak = await wajibTulis(c);
+  if (tolak) return tolak;
 
   const slug = c.req.param("slug");
   const db = drizzle(c.env.DB);
@@ -106,13 +102,14 @@ projects.put("/:slug", async (c) => {
     updatedAt: new Date().toISOString(),
   }).where(eq(projectsTable.slug, slug));
 
+  bangunUlang(c);
   return c.json({ data: validated });
 });
 
 // DELETE /api/projects/:slug — delete (protected)
 projects.delete("/:slug", async (c) => {
-  const session = await requireAuth(c as Parameters<typeof requireAuth>[0]);
-  if (!session) return c.json({ error: "Unauthorized" }, 401);
+  const tolak = await wajibTulis(c);
+  if (tolak) return tolak;
 
   const slug = c.req.param("slug");
   const db = drizzle(c.env.DB);
@@ -120,6 +117,7 @@ projects.delete("/:slug", async (c) => {
   if (!existing) return c.json({ error: "Project not found" }, 404);
 
   await db.delete(projectsTable).where(eq(projectsTable.slug, slug));
+  bangunUlang(c);
   return c.json({ ok: true });
 });
 

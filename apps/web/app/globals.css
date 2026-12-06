@@ -17,6 +17,7 @@
   --color-teal: #2a9d99;
   --color-kuning: #ffb110;
   --font-app: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), system-ui, sans-serif;
   --shadow-kartu: 0 0.175px 1px rgb(0 0 0 / 0.01), 0 0.8px 3px rgb(0 0 0 / 0.02), 0 2px 8px rgb(0 0 0 / 0.027), 0 4px 18px rgb(0 0 0 / 0.04);
 }
 
@@ -50,6 +51,14 @@ body {
 ::selection {
   background: var(--color-merek-muda);
 }
+/* Judul memakai Bricolage Grotesque (tebal, berkarakter); isi tetap Inter. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-merek);
   outline-offset: 2px;
@@ -146,6 +155,52 @@ dialog.drawer[data-fase="keluar"] {
   dialog.drawer .drawer-geser,
   dialog.drawer::backdrop {
     animation: none !important;
+  }
+}
+
+/* Navbar: pil samping mengerucut ke tengah dan masuk ke balik pil tengah saat halaman digulir.
+   Jarak luncurnya diukur SiteNav dari posisi asli tiap pil. */
+.pil-samping {
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease;
+  will-change: transform;
+}
+nav[data-ringkas] .pil-kiri {
+  transform: translateX(var(--ke-tengah-kiri, 0px)) scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+}
+nav[data-ringkas] .pil-kanan {
+  transform: translateX(var(--ke-tengah-kanan, 0px)) scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+}
+nav[data-ringkas] .pil-samping {
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease 200ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  nav[data-ringkas] .pil-kiri,
+  nav[data-ringkas] .pil-kanan {
+    transform: none;
+  }
+}
+
+/* Jendela proyek di hero naik dari bawah sekali saat halaman dibuka. */
+@keyframes naik {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+}
+.naik {
+  animation: naik 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .naik {
+    animation: none;
   }
 }
 

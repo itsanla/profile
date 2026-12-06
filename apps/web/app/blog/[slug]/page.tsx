@@ -5,7 +5,7 @@ import Link from "next/link";
 import SiteNav from "@/components/ui/SiteNav";
 import Footer from "@/components/ui/Footer";
 import Icon from "@/components/ui/Icon";
-import { PROFILE } from "@/lib/profile";
+import { getContent } from "@/lib/data";
 import { btn } from "@/lib/ui";
 import { getAllPosts, getPostBySlug, formatDate } from "@/lib/data";
 
@@ -63,6 +63,7 @@ export default async function BlogPostPage({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) notFound();
+  const { contact } = await getContent();
 
   const html = marked.parse(post.content, { async: false }) as string;
   const wordCount = post.content.trim().split(/\s+/).length;
@@ -70,7 +71,7 @@ export default async function BlogPostPage({
 
   return (
     <div className="min-h-screen bg-white text-tinta">
-      <SiteNav active="blog" />
+      <SiteNav active="blog" contact={contact} />
       <main className="mx-auto max-w-[760px] px-5 pb-20 pt-8 sm:pt-12">
         <Link href="/blog" className="pegas inline-flex min-h-11 items-center gap-1.5 rounded-md text-[15px] font-medium text-abu hover:text-tinta">
           <Icon name="back" size={16} /> All articles
@@ -90,7 +91,7 @@ export default async function BlogPostPage({
         </article>
         <div className="mt-12 flex flex-col items-start gap-4 rounded-2xl bg-krem p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[17px] font-semibold">Thoughts on this article? I read every email.</p>
-          <a className={btn("primary")} href={`mailto:${PROFILE.email}`}>
+          <a className={btn("primary")} href={`mailto:${contact.email}`}>
             <Icon name="mail" size={16} /> Reply by email
           </a>
         </div>

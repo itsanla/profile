@@ -23,6 +23,13 @@ const PATHS: Record<string, React.ReactNode> = {
   ),
   arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  copy: (
+    <>
+      <rect x="8" y="8" width="12" height="12" rx="2.5" />
+      <path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" />
+    </>
+  ),
   download: <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" />,
   back: <path d="M19 12H5m6-6-6 6 6 6" />,
   external: <path d="M14 4h6v6m0-6L10 14M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" />,

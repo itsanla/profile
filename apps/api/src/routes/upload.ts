@@ -1,13 +1,13 @@
 import { Hono } from "hono";
-import { getSession } from "../lib/auth";
+import { wajibTulis } from "../lib/guard";
 import type { Bindings } from "../lib/types";
 
 const upload = new Hono<{ Bindings: Bindings }>();
 
 // POST /api/upload — upload file to R2 (protected)
 upload.post("/", async (c) => {
-  const session = await getSession(c.req.raw, c.env.SESSION_SECRET);
-  if (!session) return c.json({ error: "Unauthorized" }, 401);
+  const tolak = await wajibTulis(c);
+  if (tolak) return tolak;
 
   const form = await c.req.formData();
   const file = form.get("file") as File | null;

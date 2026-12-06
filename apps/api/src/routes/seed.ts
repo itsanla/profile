@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { drizzle } from "drizzle-orm/d1";
 import { projectsTable, blogPostsTable } from "../db/schema";
-import { getSession } from "../lib/auth";
+import { wajibTulis } from "../lib/guard";
 import { validateProject, validateBlog } from "../lib/db-mappers";
 import type { Bindings, Project, BlogPost } from "../lib/types";
 
@@ -9,8 +9,8 @@ const seed = new Hono<{ Bindings: Bindings }>();
 
 // POST /api/seed — seed all data from request body (protected, one-time use)
 seed.post("/", async (c) => {
-  const session = await getSession(c.req.raw, c.env.SESSION_SECRET);
-  if (!session) return c.json({ error: "Unauthorized" }, 401);
+  const tolak = await wajibTulis(c);
+  if (tolak) return tolak;
 
   const body = await c.req.json<{ projects?: unknown[]; blog?: unknown[] }>();
   const db = drizzle(c.env.DB);
