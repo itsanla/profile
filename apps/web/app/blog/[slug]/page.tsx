@@ -6,6 +6,7 @@ import SiteNav from "@/components/ui/SiteNav";
 import Footer from "@/components/ui/Footer";
 import Icon from "@/components/ui/Icon";
 import { PROFILE } from "@/lib/profile";
+import { btn } from "@/lib/ui";
 import { getAllPosts, getPostBySlug, formatDate } from "@/lib/data";
 
 export const dynamicParams = false;
@@ -68,37 +69,33 @@ export default async function BlogPostPage({
   const readMinutes = Math.max(1, Math.round(wordCount / 220));
 
   return (
-    <>
+    <div className="min-h-screen bg-white text-tinta">
       <SiteNav active="blog" />
-      <main className="page page-narrow">
-        <Link className="crumb" href="/blog">
+      <main className="mx-auto max-w-[760px] px-5 pb-20 pt-8 sm:pt-12">
+        <Link href="/blog" className="pegas inline-flex min-h-11 items-center gap-1.5 rounded-md text-[15px] font-medium text-abu hover:text-tinta">
           <Icon name="back" size={16} /> All articles
         </Link>
         <article>
-          <header className="pagehead">
-            <p className="post-meta">
-              <time dateTime={post.date}>{formatDate(post.date)}</time> · {readMinutes} min read
-              {post.tags.length > 0 && <> · {post.tags.join(", ")}</>}
-            </p>
-            <h1 className="pagehead-title">{post.title}</h1>
-            <p className="pagehead-sub">{post.description}</p>
-          </header>
+          <p className="mt-4 text-sm text-abu">
+            <time dateTime={post.date}>{formatDate(post.date)}</time> · {readMinutes} min read
+            {post.tags.length > 0 && <> · {post.tags.join(", ")}</>}
+          </p>
+          <h1 className="mt-2 text-[34px] font-bold leading-[1.1] tracking-[-0.03em] sm:text-[46px]">{post.title}</h1>
+          <p className="mt-4 text-lg leading-7 text-abu sm:text-xl">{post.description}</p>
           {post.thumbnail && (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img className="cover" src={post.thumbnail} alt={post.title} />
+            <img src={post.thumbnail} alt={post.title} className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover ring-1 ring-black/10" />
           )}
-          <div className="prose-body" dangerouslySetInnerHTML={{ __html: html }} />
+          <div className="prose-body mt-10" dangerouslySetInnerHTML={{ __html: html }} />
         </article>
-        <div className="actions">
-          <a className="btn btn-ember" href={`mailto:${PROFILE.email}`}>
+        <div className="mt-12 flex flex-col items-start gap-4 rounded-2xl bg-krem p-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[17px] font-semibold">Thoughts on this article? I read every email.</p>
+          <a className={btn("primary")} href={`mailto:${PROFILE.email}`}>
             <Icon name="mail" size={16} /> Reply by email
           </a>
-          <Link className="btn btn-line" href="/blog">
-            More articles
-          </Link>
         </div>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

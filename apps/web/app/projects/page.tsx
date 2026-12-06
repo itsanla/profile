@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteNav from "@/components/ui/SiteNav";
 import Footer from "@/components/ui/Footer";
+import PageHeader from "@/components/ui/PageHeader";
 import ProjectList from "@/components/ui/ProjectList";
 import { getAllProjects } from "@/lib/data";
 
@@ -32,19 +33,13 @@ export default async function ProjectsPage() {
   const projects = await getAllProjects();
 
   return (
-    <>
+    <div className="min-h-screen bg-white text-tinta">
       <SiteNav active="work" />
-      <main className="page">
-        <header className="pagehead">
-          <h1 className="pagehead-title">Work</h1>
-          <p className="pagehead-sub">
-            {projects.length} case studies across full-stack, backend, DevOps, and AI, each with the
-            problem it solved and what it changed.
-          </p>
-        </header>
+      <main className="mx-auto max-w-[1184px] px-5 pb-20 pt-10 sm:pt-14">
+        <PageHeader label="Work" title={<>Every project, a problem <span className="sorot">solved</span></>} sub={`${projects.length} case studies across full-stack, backend, DevOps, and AI.`} ilus="karya" />
         <ProjectList projects={projects} />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteNav from "@/components/ui/SiteNav";
 import Footer from "@/components/ui/Footer";
+import PageHeader from "@/components/ui/PageHeader";
 import BlogList from "@/components/ui/BlogList";
 import { getAllPosts } from "@/lib/data";
 
@@ -29,16 +30,13 @@ export default async function BlogPage() {
   const posts = await getAllPosts();
 
   return (
-    <>
+    <div className="min-h-screen bg-white text-tinta">
       <SiteNav active="blog" />
-      <main className="page">
-        <header className="pagehead">
-          <h1 className="pagehead-title">Blog</h1>
-          <p className="pagehead-sub">Notes on AI, web development, and the tech industry.</p>
-        </header>
+      <main className="mx-auto max-w-[1184px] px-5 pb-20 pt-10 sm:pt-14">
+        <PageHeader label="Blog" title={<>Notes from the <span className="sorot">field</span></>} sub="Short takes on AI, web development, and the tech industry." ilus="publikasi" />
         <BlogList posts={posts} />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

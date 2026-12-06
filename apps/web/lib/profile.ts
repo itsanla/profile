@@ -9,6 +9,9 @@ export const PROFILE = {
   cv: "/CVPersonal.pdf",
   github: "https://github.com/itsanla",
   linkedin: "https://www.linkedin.com/in/anlaharpanda",
+  now: "Software Engineering Intern at PT Javan Cipta Solusi",
+  lead:
+    "Full stack developer from Indonesia. I turn business processes into BPMN workflows, connect them to ERP systems, and ship the web apps people use to run them.",
   summary:
     "I build web applications and business process automation, from the workflow model down to the server it runs on. Currently a Software Engineering Intern at PT Javan Cipta Solusi, shipping BPMN workflows, ERP integrations, and proof-of-concept apps for enterprise clients.",
   education: {
@@ -18,6 +21,13 @@ export const PROFILE = {
     note: "GPA 3.76",
   },
 };
+
+export const HIGHLIGHTS: Array<{ value: string; label: string }> = [
+  { value: "10+", label: "proof-of-concept apps" },
+  { value: "5,000+", label: "users served" },
+  { value: "1st place", label: "KMIPN VII 2025" },
+  { value: "3", label: "journal papers" },
+];
 
 export const SKILLS: Array<{ group: string; items: string[] }> = [
   { group: "Web", items: ["Next.js", "React", "Vue.js", "Express.js", "Laravel", "TypeScript"] },

@@ -4,6 +4,7 @@ import Link from "next/link";
 import SiteNav from "@/components/ui/SiteNav";
 import Footer from "@/components/ui/Footer";
 import Icon from "@/components/ui/Icon";
+import { btn } from "@/lib/ui";
 import { getAllProjects, getProjectBySlug } from "@/lib/data";
 
 export const dynamicParams = false;
@@ -66,85 +67,88 @@ export default async function ProjectDetailPage({
   ].filter((f) => f.v);
 
   return (
-    <>
+    <div className="min-h-screen bg-white text-tinta">
       <SiteNav active="work" />
-      <main className="page page-narrow">
-        <Link className="crumb" href="/projects">
+      <main className="mx-auto max-w-[880px] px-5 pb-20 pt-8 sm:pt-12">
+        <Link href="/projects" className="pegas inline-flex min-h-11 items-center gap-1.5 rounded-md text-[15px] font-medium text-abu hover:text-tinta">
           <Icon name="back" size={16} /> All projects
         </Link>
-        <header className="pagehead">
-          <h1 className="pagehead-title">{project.title}</h1>
-          <p className="pagehead-sub">{project.tagline}</p>
-        </header>
+        <p className="mt-4 text-sm text-navy">{project.visual?.label || project.role}</p>
+        <h1 className="mt-1 text-[36px] font-bold leading-[1.08] tracking-[-0.035em] sm:text-[52px]">{project.title}</h1>
+        <p className="mt-4 max-w-2xl text-lg leading-7 text-abu sm:text-xl">{project.tagline}</p>
 
         {project.image && (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img className="cover" src={project.image} alt={project.title} />
+          <div className="mt-8 rounded-2xl bg-krem p-3 sm:p-5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={project.image} alt={`Screenshot of ${project.title}`} className="aspect-[16/9] w-full rounded-xl object-cover object-top ring-1 ring-black/10" />
+          </div>
         )}
 
-        <dl className="facts">
+        <dl className="kartu mt-6 grid grid-cols-2 divide-black/10 sm:grid-cols-4 sm:divide-x">
           {facts.map((f) => (
-            <div key={f.k}>
-              <dt>{f.k}</dt>
-              <dd>{f.v}</dd>
+            <div key={f.k} className="p-4 sm:p-5">
+              <dt className="text-sm text-abu">{f.k}</dt>
+              <dd className="mt-0.5 font-semibold">{f.v}</dd>
             </div>
           ))}
         </dl>
 
-        <section className="detail">
-          <h2>The problem</h2>
-          <p>{project.problem}</p>
+        <section className="mt-12">
+          <h2 className="text-[26px] font-bold tracking-tight">The problem</h2>
+          <p className="mt-3 text-[17px] leading-8 text-navy">{project.problem}</p>
         </section>
 
         {project.impact.length > 0 && (
-          <section className="detail">
-            <h2>What I built</h2>
-            <ul>
+          <section className="mt-10">
+            <h2 className="text-[26px] font-bold tracking-tight">What I built</h2>
+            <ul className="mt-4 grid gap-3">
               {project.impact.map((line, i) => (
-                <li key={i}>{line}</li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        <section className="detail">
-          <h2>Stack</h2>
-          <ul className="chips">
-            {project.stack.map((s) => (
-              <li key={s} className="chip">
-                {s}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {project.learnings.length > 0 && (
-          <section className="detail">
-            <h2>What I learned</h2>
-            <ul className="chips">
-              {project.learnings.map((l) => (
-                <li key={l} className="chip chip-quiet">
-                  {l}
+                <li key={i} className="kartu flex gap-3 p-4 text-[16px] leading-7 text-navy">
+                  <span className="mt-2.5 size-2 shrink-0 rounded-full bg-oranye" aria-hidden="true" />
+                  {line}
                 </li>
               ))}
             </ul>
           </section>
         )}
 
-        <div className="actions">
-          {project.demoLink && (
-            <a className="btn btn-ember" href={project.demoLink} target="_blank" rel="noopener noreferrer">
-              Open live demo <Icon name="external" size={16} />
-            </a>
+        <section className="mt-10 grid gap-5 sm:grid-cols-2">
+          <div className="rounded-2xl bg-[#f9f9f8] p-6">
+            <h2 className="text-lg font-bold tracking-tight">Stack</h2>
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {project.stack.map((s) => (
+                <li key={s} className="rounded-md bg-white px-2 py-1 text-sm font-medium text-navy ring-1 ring-black/10">{s}</li>
+              ))}
+            </ul>
+          </div>
+          {project.learnings.length > 0 && (
+            <div className="rounded-2xl bg-[#f9f9f8] p-6">
+              <h2 className="text-lg font-bold tracking-tight">What I learned</h2>
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {project.learnings.map((l) => (
+                  <li key={l} className="rounded-md bg-merek-muda px-2 py-1 text-sm font-medium text-merek-tua">{l}</li>
+                ))}
+              </ul>
+            </div>
           )}
-          {project.githubLink && (
-            <a className="btn btn-line" href={project.githubLink} target="_blank" rel="noopener noreferrer">
-              <Icon name="github" size={16} /> Source code
-            </a>
-          )}
-        </div>
+        </section>
+
+        {(project.demoLink || project.githubLink) && (
+          <div className="mt-10 flex flex-wrap gap-3 border-t border-black/10 pt-8">
+            {project.demoLink && (
+              <a className={btn("primary")} href={project.demoLink} target="_blank" rel="noopener noreferrer">
+                Open live demo <Icon name="external" size={16} />
+              </a>
+            )}
+            {project.githubLink && (
+              <a className={btn("ghost")} href={project.githubLink} target="_blank" rel="noopener noreferrer">
+                <Icon name="github" size={16} /> Source code
+              </a>
+            )}
+          </div>
+        )}
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
