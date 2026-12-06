@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Cursor from "@/components/ui/Cursor";
-import InnerNav from "@/components/ui/InnerNav";
-import MobileDock, { PAGE_ITEMS } from "@/components/ui/MobileDock";
+import Link from "next/link";
+import SiteNav from "@/components/ui/SiteNav";
 import Footer from "@/components/ui/Footer";
-import RevealEffects from "@/components/ui/RevealEffects";
-import PageEffects from "@/components/ui/PageEffects";
+import Icon from "@/components/ui/Icon";
 import { getAllProjects, getProjectBySlug } from "@/lib/data";
 
 export const dynamicParams = false;
@@ -36,14 +34,14 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url,
-      title: `${project.title} — ${project.tagline}`,
+      title: `${project.title}: ${project.tagline}`,
       description: project.problem,
       images: [{ url: imageUrl, width: 1200, height: 630, alt: project.title }],
       siteName: "Anla Harpanda",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} — ${project.tagline}`,
+      title: `${project.title}: ${project.tagline}`,
       description: project.problem,
       images: [imageUrl],
       creator: "@itsanla",
@@ -60,109 +58,93 @@ export default async function ProjectDetailPage({
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
 
+  const facts = [
+    { k: "Role", v: project.role },
+    { k: "Year", v: String(project.year) },
+    { k: "Duration", v: project.duration },
+    { k: "Highlight", v: project.metrics?.performance },
+  ].filter((f) => f.v);
+
   return (
     <>
-      <Cursor />
-      <InnerNav active="work" />
-      <MobileDock items={PAGE_ITEMS} active="work" />
+      <SiteNav active="work" />
+      <main className="page page-narrow">
+        <Link className="crumb" href="/projects">
+          <Icon name="back" size={16} /> All projects
+        </Link>
+        <header className="pagehead">
+          <h1 className="pagehead-title">{project.title}</h1>
+          <p className="pagehead-sub">{project.tagline}</p>
+        </header>
 
-      <section id="hero" className="compact">
-        <div
-          className="hero-mesh"
-          style={{
-            background: project.visual.bg,
-            opacity: 0.5,
-            mixBlendMode: "screen",
-          }}
-        />
-        <div className="hero-grid" />
-        <div className="hero-inner single">
-          <div className="h-label">{project.visual.label}</div>
-          <h1 className="h-title">{project.title}</h1>
-          <p className="h-sub">{project.tagline}</p>
-          <div className="h-stats">
-            <div className="h-st">
-              <span className="h-st-n">{project.year}</span>
-              <span className="h-st-l">Year</span>
+        {project.image && (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img className="cover" src={project.image} alt={project.title} />
+        )}
+
+        <dl className="facts">
+          {facts.map((f) => (
+            <div key={f.k}>
+              <dt>{f.k}</dt>
+              <dd>{f.v}</dd>
             </div>
-            <div className="h-st">
-              <span className="h-st-n">{project.duration}</span>
-              <span className="h-st-l">Duration</span>
-            </div>
-            <div className="h-st">
-              <span className="h-st-n">{project.metrics.performance}</span>
-              <span className="h-st-l">Highlight</span>
-            </div>
-          </div>
-        </div>
-      </section>
+          ))}
+        </dl>
 
-      <div className="main">
-        <div
-          className="rv"
-          style={{ display: "grid", gap: 28, gridTemplateColumns: "1fr" }}
-        >
-          <div className="admin-card" style={{ padding: 32 }}>
-            <div className="sec-label">Role</div>
-            <h2 className="sec-title" style={{ fontSize: 28, marginBottom: 0 }}>
-              {project.role}
-            </h2>
-          </div>
+        <section className="detail">
+          <h2>The problem</h2>
+          <p>{project.problem}</p>
+        </section>
 
-          <div className="admin-card" style={{ padding: 32 }}>
-            <div className="sec-label">The Problem</div>
-            <p className="prose-body">{project.problem}</p>
-          </div>
-
-          <div className="admin-card" style={{ padding: 32 }}>
-            <div className="sec-label">Impact</div>
-            <ul className="prose-body" style={{ marginTop: 8 }}>
+        {project.impact.length > 0 && (
+          <section className="detail">
+            <h2>What I built</h2>
+            <ul>
               {project.impact.map((line, i) => (
                 <li key={i}>{line}</li>
               ))}
             </ul>
-          </div>
+          </section>
+        )}
 
-          <div className="admin-card" style={{ padding: 32 }}>
-            <div className="sec-label">Tech Stack</div>
-            <div className="proj-tech" style={{ marginTop: 12, marginBottom: 0 }}>
-              {project.stack.map((s) => (
-                <span key={s} className="tc">{s}</span>
+        <section className="detail">
+          <h2>Stack</h2>
+          <ul className="chips">
+            {project.stack.map((s) => (
+              <li key={s} className="chip">
+                {s}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {project.learnings.length > 0 && (
+          <section className="detail">
+            <h2>What I learned</h2>
+            <ul className="chips">
+              {project.learnings.map((l) => (
+                <li key={l} className="chip chip-quiet">
+                  {l}
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </section>
+        )}
 
-          {project.learnings.length > 0 && (
-            <div className="admin-card" style={{ padding: 32 }}>
-              <div className="sec-label">Learnings</div>
-              <div className="proj-tech" style={{ marginTop: 12, marginBottom: 0 }}>
-                {project.learnings.map((l) => (
-                  <span key={l} className="tc">{l}</span>
-                ))}
-              </div>
-            </div>
+        <div className="actions">
+          {project.demoLink && (
+            <a className="btn btn-ember" href={project.demoLink} target="_blank" rel="noopener noreferrer">
+              Open live demo <Icon name="external" size={16} />
+            </a>
           )}
-
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8 }}>
-            {project.demoLink && (
-              <a className="admin-btn" href={project.demoLink} target="_blank" rel="noopener noreferrer">
-                Live Demo →
-              </a>
-            )}
-            {project.githubLink && (
-              <a className="admin-btn secondary" href={project.githubLink} target="_blank" rel="noopener noreferrer">
-                GitHub →
-              </a>
-            )}
-            <a className="admin-btn secondary" href="/projects">← All Projects</a>
-          </div>
+          {project.githubLink && (
+            <a className="btn btn-line" href={project.githubLink} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" size={16} /> Source code
+            </a>
+          )}
         </div>
-      </div>
-
+      </main>
       <Footer />
-
-      <RevealEffects />
-      <PageEffects enableMagnetic />
     </>
   );
 }

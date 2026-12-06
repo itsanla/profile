@@ -1,0 +1,53 @@
+/* Animasi loading logo (varian 3, 1,6 detik per putaran). */
+/* Overlay loading. ld-first = halaman baru dalam sesi (satu putaran penuh),
+   ld-wait = halaman lama (hanya muncul kalau pemuatan lewat 350 ms).
+   ld-gone menyembunyikan paksa setelah 8 detik kalau JavaScript gagal jalan. */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  background: var(--paper, #fff);
+  transition: opacity 0.25s ease;
+}
+html.ld-first #splash,
+html.ld-wait #splash,
+#splash.is-on {
+  display: grid;
+}
+html.ld-first #splash {
+  animation: ld-gone 0s 8s forwards;
+}
+html.ld-wait #splash:not(.is-on) {
+  animation:
+    ld-in 0.2s 0.35s both,
+    ld-gone 0s 8s forwards;
+}
+#splash.is-out {
+  opacity: 0;
+}
+@keyframes ld-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ld-gone {
+  to { visibility: hidden; }
+}
+.ld-logo {
+  width: 88px;
+  height: 88px;
+  display: block;
+}
+.ld-track{fill:var(--ember-logo);opacity:.14}
+.ld-ink{fill:var(--ember-logo)}
+.ld-brush{fill:none;stroke:#fff;stroke-width:56;stroke-linecap:butt;stroke-linejoin:round}
+.ld-b30{animation:ld-k30 1.6s linear infinite}
+@keyframes ld-k30{0%{stroke-dasharray:0 3;stroke-dashoffset:1.5}1%{stroke-dasharray:0.047 3;stroke-dashoffset:0}2%{stroke-dasharray:0.094 3;stroke-dashoffset:0}3%{stroke-dasharray:0.14 3;stroke-dashoffset:0}4%{stroke-dasharray:0.187 3;stroke-dashoffset:0}5%{stroke-dasharray:0.234 3;stroke-dashoffset:0}6%{stroke-dasharray:0.281 3;stroke-dashoffset:0}7%{stroke-dasharray:0.328 3;stroke-dashoffset:0}8%{stroke-dasharray:0.374 3;stroke-dashoffset:0}9%{stroke-dasharray:0.421 3;stroke-dashoffset:0}10%{stroke-dasharray:0.468 3;stroke-dashoffset:0}11%{stroke-dasharray:0.515 3;stroke-dashoffset:0}12%{stroke-dasharray:0.562 3;stroke-dashoffset:0}13%{stroke-dasharray:0.608 3;stroke-dashoffset:0}14%{stroke-dasharray:0.655 3;stroke-dashoffset:0}15%{stroke-dasharray:0.702 3;stroke-dashoffset:0}16%{stroke-dasharray:0.749 3;stroke-dashoffset:0}17%{stroke-dasharray:0.78 3;stroke-dashoffset:-0.016}18%{stroke-dasharray:0.78 3;stroke-dashoffset:-0.062}19%{stroke-dasharray:0.78 3;stroke-dashoffset:-0.109}20%{stroke-dasharray:0.78 3;stroke-dashoffset:-0.156}21%{stroke-dasharray:0.78 3;stroke-dashoffset:-0.203}22%{stroke-dasharray:0.75 3;stroke-dashoffset:-0.25}23%{stroke-dasharray:0.704 3;stroke-dashoffset:-0.296}24%{stroke-dasharray:0.657 3;stroke-dashoffset:-0.343}25%{stroke-dasharray:0.61 3;stroke-dashoffset:-0.39}26%{stroke-dasharray:0.563 3;stroke-dashoffset:-0.437}27%{stroke-dasharray:0.516 3;stroke-dashoffset:-0.484}28%{stroke-dasharray:0.47 3;stroke-dashoffset:-0.53}29%{stroke-dasharray:0.423 3;stroke-dashoffset:-0.577}30%{stroke-dasharray:0.376 3;stroke-dashoffset:-0.624}31%{stroke-dasharray:0.329 3;stroke-dashoffset:-0.671}32%{stroke-dasharray:0.282 3;stroke-dashoffset:-0.718}33%{stroke-dasharray:0.235 3;stroke-dashoffset:-0.764}34%{stroke-dasharray:0.189 3;stroke-dashoffset:-0.811}35%{stroke-dasharray:0.142 3;stroke-dashoffset:-0.858}36%{stroke-dasharray:0.095 3;stroke-dashoffset:-0.905}37%{stroke-dasharray:0.048 3;stroke-dashoffset:-0.952}38%{stroke-dasharray:0.002 3;stroke-dashoffset:-0.999}39%{stroke-dasharray:0 3;stroke-dashoffset:-1.5}100%{stroke-dasharray:0 3;stroke-dashoffset:-1.5}}
+.ld-b31{animation:ld-k31 1.6s linear infinite}
+@keyframes ld-k31{0%{stroke-dasharray:0 3;stroke-dashoffset:1.5}21%{stroke-dasharray:0 3;stroke-dashoffset:1.5}22%{stroke-dasharray:0.013 3;stroke-dashoffset:0}23%{stroke-dasharray:0.032 3;stroke-dashoffset:0}24%{stroke-dasharray:0.052 3;stroke-dashoffset:0}25%{stroke-dasharray:0.072 3;stroke-dashoffset:0}26%{stroke-dasharray:0.092 3;stroke-dashoffset:0}27%{stroke-dasharray:0.112 3;stroke-dashoffset:0}28%{stroke-dasharray:0.132 3;stroke-dashoffset:0}29%{stroke-dasharray:0.151 3;stroke-dashoffset:0}30%{stroke-dasharray:0.171 3;stroke-dashoffset:0}31%{stroke-dasharray:0.191 3;stroke-dashoffset:0}32%{stroke-dasharray:0.211 3;stroke-dashoffset:0}33%{stroke-dasharray:0.231 3;stroke-dashoffset:0}34%{stroke-dasharray:0.251 3;stroke-dashoffset:0}35%{stroke-dasharray:0.271 3;stroke-dashoffset:0}36%{stroke-dasharray:0.29 3;stroke-dashoffset:0}37%{stroke-dasharray:0.31 3;stroke-dashoffset:0}38%{stroke-dasharray:0.33 3;stroke-dashoffset:0}39%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.019}40%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.039}41%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.059}42%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.079}43%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.099}44%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.118}45%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.138}46%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.158}47%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.178}48%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.198}49%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.218}50%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.237}51%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.257}52%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.277}53%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.297}54%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.317}55%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.337}56%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.357}57%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.377}58%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.396}59%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.416}60%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.436}61%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.456}62%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.476}63%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.495}64%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.515}65%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.535}66%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.555}67%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.575}68%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.595}69%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.615}70%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.634}71%{stroke-dasharray:0.331 3;stroke-dashoffset:-0.654}72%{stroke-dasharray:0.326 3;stroke-dashoffset:-0.674}73%{stroke-dasharray:0.306 3;stroke-dashoffset:-0.694}74%{stroke-dasharray:0.286 3;stroke-dashoffset:-0.714}75%{stroke-dasharray:0.266 3;stroke-dashoffset:-0.734}76%{stroke-dasharray:0.246 3;stroke-dashoffset:-0.754}77%{stroke-dasharray:0.227 3;stroke-dashoffset:-0.773}78%{stroke-dasharray:0.207 3;stroke-dashoffset:-0.793}79%{stroke-dasharray:0.187 3;stroke-dashoffset:-0.813}80%{stroke-dasharray:0.167 3;stroke-dashoffset:-0.833}81%{stroke-dasharray:0.147 3;stroke-dashoffset:-0.853}82%{stroke-dasharray:0.127 3;stroke-dashoffset:-0.873}83%{stroke-dasharray:0.107 3;stroke-dashoffset:-0.892}84%{stroke-dasharray:0.088 3;stroke-dashoffset:-0.912}85%{stroke-dasharray:0.068 3;stroke-dashoffset:-0.932}86%{stroke-dasharray:0.048 3;stroke-dashoffset:-0.952}87%{stroke-dasharray:0.028 3;stroke-dashoffset:-0.972}88%{stroke-dasharray:0.008 3;stroke-dashoffset:-0.992}89%{stroke-dasharray:0 3;stroke-dashoffset:-1.5}100%{stroke-dasharray:0 3;stroke-dashoffset:-1.5}}
+.ld-b32{animation:ld-k32 1.6s linear infinite}
+@keyframes ld-k32{0%{stroke-dasharray:0 3;stroke-dashoffset:1.5}71%{stroke-dasharray:0 3;stroke-dashoffset:1.5}72%{stroke-dasharray:0.022 3;stroke-dashoffset:0}73%{stroke-dasharray:0.108 3;stroke-dashoffset:0}74%{stroke-dasharray:0.194 3;stroke-dashoffset:0}75%{stroke-dasharray:0.281 3;stroke-dashoffset:0}76%{stroke-dasharray:0.367 3;stroke-dashoffset:0}77%{stroke-dasharray:0.453 3;stroke-dashoffset:0}78%{stroke-dasharray:0.54 3;stroke-dashoffset:0}79%{stroke-dasharray:0.626 3;stroke-dashoffset:0}80%{stroke-dasharray:0.712 3;stroke-dashoffset:0}81%{stroke-dasharray:0.799 3;stroke-dashoffset:0}82%{stroke-dasharray:0.885 3;stroke-dashoffset:0}83%{stroke-dasharray:0.971 3;stroke-dashoffset:0}84%{stroke-dasharray:1 3;stroke-dashoffset:0}88%{stroke-dasharray:1 3;stroke-dashoffset:0}89%{stroke-dasharray:0.95 3;stroke-dashoffset:-0.05}90%{stroke-dasharray:0.863 3;stroke-dashoffset:-0.137}91%{stroke-dasharray:0.777 3;stroke-dashoffset:-0.223}92%{stroke-dasharray:0.691 3;stroke-dashoffset:-0.309}93%{stroke-dasharray:0.604 3;stroke-dashoffset:-0.396}94%{stroke-dasharray:0.518 3;stroke-dashoffset:-0.482}95%{stroke-dasharray:0.432 3;stroke-dashoffset:-0.568}96%{stroke-dasharray:0.345 3;stroke-dashoffset:-0.655}97%{stroke-dasharray:0.259 3;stroke-dashoffset:-0.741}98%{stroke-dasharray:0.173 3;stroke-dashoffset:-0.827}99%{stroke-dasharray:0.086 3;stroke-dashoffset:-0.914}100%{stroke-dasharray:0.001 3;stroke-dashoffset:-0.999}}
+.ld-g3{transform-box:fill-box;transform-origin:center;animation:ld-kb3 1.6s linear infinite}
+@keyframes ld-kb3{0%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.ld-brush,.ld-g3{animation:none!important;stroke-dasharray:none!important}}

@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import Cursor from "@/components/ui/Cursor";
-import InnerNav from "@/components/ui/InnerNav";
-import MobileDock, { PAGE_ITEMS } from "@/components/ui/MobileDock";
+import SiteNav from "@/components/ui/SiteNav";
 import Footer from "@/components/ui/Footer";
-import RevealEffects from "@/components/ui/RevealEffects";
-import PageEffects from "@/components/ui/PageEffects";
 import ProjectList from "@/components/ui/ProjectList";
 import { getAllProjects } from "@/lib/data";
 
@@ -34,58 +30,21 @@ export const metadata: Metadata = {
 
 export default async function ProjectsPage() {
   const projects = await getAllProjects();
-  const techCount = new Set(projects.flatMap((p) => p.stack)).size;
-  const usersServed = projects.reduce(
-    (s, p) => s + (p.metrics?.users || 0),
-    0,
-  );
-  const usersLabel =
-    usersServed >= 1000 ? `${Math.round(usersServed / 1000)}K+` : `${usersServed}+`;
 
   return (
     <>
-      <Cursor />
-      <InnerNav active="work" />
-      <MobileDock items={PAGE_ITEMS} active="work" />
-
-      <section id="hero" className="compact">
-        <div className="hero-mesh" />
-        <div className="hero-grid" />
-        <div className="hero-inner single">
-          <div className="h-label">Case Studies</div>
-          <h1 className="h-title">
-            Every project,
-            <br />
-            <em>a problem solved.</em>
-          </h1>
-          <p className="h-sub">
-            Here are my projects across full-stack, backend, and AI development —
-            each one crafted with care, clean code, and a focus on tools people
-            actually use.
+      <SiteNav active="work" />
+      <main className="page">
+        <header className="pagehead">
+          <h1 className="pagehead-title">Work</h1>
+          <p className="pagehead-sub">
+            {projects.length} case studies across full-stack, backend, DevOps, and AI, each with the
+            problem it solved and what it changed.
           </p>
-          <div className="h-stats">
-            <div className="h-st">
-              <span className="h-st-n">{projects.length}</span>
-              <span className="h-st-l">Projects</span>
-            </div>
-            <div className="h-st">
-              <span className="h-st-n">{techCount}+</span>
-              <span className="h-st-l">Technologies</span>
-            </div>
-            <div className="h-st">
-              <span className="h-st-n">{usersLabel}</span>
-              <span className="h-st-l">Users Served</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <ProjectList projects={projects} />
-
+        </header>
+        <ProjectList projects={projects} />
+      </main>
       <Footer />
-
-      <RevealEffects />
-      <PageEffects enableMagnetic enableRipple />
     </>
   );
 }

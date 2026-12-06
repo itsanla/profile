@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
-import Cursor from "@/components/ui/Cursor";
-import InnerNav from "@/components/ui/InnerNav";
-import MobileDock, { PAGE_ITEMS } from "@/components/ui/MobileDock";
+import Link from "next/link";
+import SiteNav from "@/components/ui/SiteNav";
 import Footer from "@/components/ui/Footer";
-import RevealEffects from "@/components/ui/RevealEffects";
-import PageEffects from "@/components/ui/PageEffects";
+import Icon from "@/components/ui/Icon";
+import { PROFILE } from "@/lib/profile";
 import { getAllPosts, getPostBySlug, formatDate } from "@/lib/data";
 
 export const dynamicParams = false;
@@ -70,80 +69,36 @@ export default async function BlogPostPage({
 
   return (
     <>
-      <Cursor />
-      <InnerNav active="blog" />
-      <MobileDock items={PAGE_ITEMS} active="blog" />
-
-      <section id="hero" className="compact">
-        <div className="hero-mesh" />
-        <div className="hero-grid" />
-        <div className="hero-inner single">
-          <div className="h-label">{post.tags[0] || "Article"}</div>
-          <h1 className="h-title">{post.title}</h1>
-          <p className="h-sub">{post.description}</p>
-          <div className="h-stats">
-            <div className="h-st">
-              <span className="h-st-n" style={{ fontSize: 18 }}>
-                {formatDate(post.date)}
-              </span>
-              <span className="h-st-l">Published</span>
-            </div>
-            <div className="h-st">
-              <span className="h-st-n">{readMinutes}m</span>
-              <span className="h-st-l">Read</span>
-            </div>
-            <div className="h-st">
-              <span className="h-st-n" style={{ fontSize: 18 }}>
-                {post.author}
-              </span>
-              <span className="h-st-l">Author</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <article className="main">
-        {post.thumbnail && (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
-            src={post.thumbnail}
-            alt={post.title}
-            style={{
-              width: "100%",
-              borderRadius: 22,
-              marginBottom: 36,
-              aspectRatio: "16/9",
-              objectFit: "cover",
-            }}
-          />
-        )}
-        <div
-          className="prose-body"
-          dangerouslySetInnerHTML={{ __html: html }}
-        />
-        <div
-          style={{
-            display: "flex",
-            gap: 12,
-            flexWrap: "wrap",
-            marginTop: 48,
-            paddingTop: 28,
-            borderTop: "1px solid rgba(0,0,0,0.06)",
-          }}
-        >
-          <a className="admin-btn secondary" href="/blog">
-            ← All Articles
+      <SiteNav active="blog" />
+      <main className="page page-narrow">
+        <Link className="crumb" href="/blog">
+          <Icon name="back" size={16} /> All articles
+        </Link>
+        <article>
+          <header className="pagehead">
+            <p className="post-meta">
+              <time dateTime={post.date}>{formatDate(post.date)}</time> · {readMinutes} min read
+              {post.tags.length > 0 && <> · {post.tags.join(", ")}</>}
+            </p>
+            <h1 className="pagehead-title">{post.title}</h1>
+            <p className="pagehead-sub">{post.description}</p>
+          </header>
+          {post.thumbnail && (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img className="cover" src={post.thumbnail} alt={post.title} />
+          )}
+          <div className="prose-body" dangerouslySetInnerHTML={{ __html: html }} />
+        </article>
+        <div className="actions">
+          <a className="btn btn-ember" href={`mailto:${PROFILE.email}`}>
+            <Icon name="mail" size={16} /> Reply by email
           </a>
-          <a className="admin-btn" href="/#contact">
-            Get in Touch →
-          </a>
+          <Link className="btn btn-line" href="/blog">
+            More articles
+          </Link>
         </div>
-      </article>
-
+      </main>
       <Footer />
-
-      <RevealEffects />
-      <PageEffects enableMagnetic />
     </>
   );
 }

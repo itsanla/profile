@@ -35,8 +35,7 @@ export default function LoginPage() {
         alignItems: "center",
         justifyContent: "center",
         padding: 24,
-        background:
-          "radial-gradient(ellipse at top, oklch(0.95 0.04 268), #fff 60%)",
+        background: "var(--mist)",
       }}
     >
       <div
@@ -48,7 +47,9 @@ export default function LoginPage() {
           className="nav-logo"
           style={{ color: "var(--text)", fontSize: 24, marginBottom: 8 }}
         >
-          Anla.
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="" width={28} height={28} />
+          Anla Harpanda
         </Link>
         <h1
           className="font-serif-display"
